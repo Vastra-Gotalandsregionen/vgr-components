@@ -8,9 +8,13 @@ import {
 
 const icons = { helpCircle, check, close };
 
+type IconSize = '2.5' | '3' | '4' | '5' | '6';
+
+const sizes: IconSize[] = ['2.5', '3', '4', '5', '6'];
+
 interface VgrIconArgs {
   icon: keyof typeof icons;
-  size: number;
+  size: IconSize | '';
 }
 
 const meta: Meta<VgrIconArgs> = {
@@ -30,35 +34,48 @@ const meta: Meta<VgrIconArgs> = {
       options: ['helpCircle', 'check', 'close'],
     },
     size: {
-      control: { type: 'number' },
-      description: 'Font size in px. The icon is 1em.',
+      control: { type: 'select' },
+      options: ['', ...sizes],
+      description:
+        'Höjd i Tailwinds spacing-skala (4 = 16px, 6 = 24px). Bredden följer ikonens proportioner. Default (tom) ger 1em, alltså omgivande font-size.',
     },
   },
   args: {
     icon: 'check',
-    size: 24,
+    size: '',
   },
   render: (args) => html`
     <vgr-icon
       .icon=${icons[args.icon]}
-      style="font-size: ${args.size}px"
+      .size=${args.size || undefined}
     ></vgr-icon>
   `,
 };
 
 export default meta;
+
 type Story = StoryObj<VgrIconArgs>;
 
 export const Default: Story = {};
 
-export const Sizes: Story = {
+export const PresetSizes: Story = {
+  render: () => html`
+    <div style="display: flex; align-items: center; gap: 16px;">
+      ${sizes.map(
+        (size) => html`<vgr-icon .icon=${check} .size=${size}></vgr-icon>`
+      )}
+    </div>
+  `,
+};
+
+export const FollowsFontSize: Story = {
   render: () => html`
     <div style="display: flex; align-items: center; gap: 16px;">
       ${[16, 24, 32, 48].map(
-        (size) =>
+        (fontSize) =>
           html`<vgr-icon
             .icon=${check}
-            style="font-size: ${size}px"
+            style="font-size: ${fontSize}px"
           ></vgr-icon>`
       )}
     </div>
