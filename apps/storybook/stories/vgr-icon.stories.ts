@@ -15,12 +15,15 @@ interface VgrIconArgs {
 
 const meta: Meta<VgrIconArgs> = {
   title: 'Components/VgrIcon',
-  render: (args) => html`
-    <vgr-icon
-      .icon=${icons[args.icon]}
-      style="font-size: ${args.size}px"
-    ></vgr-icon>
-  `,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Ikon-komponent som renderar input i form av svg-innehåll. Se <a href="/docs/bidra-till-biblioteket-arbeta-med-komponenterna--docs#ikoner" target="_blank">dokumentationsavsnittet om ikoner</a> för att läsa mer om användandet av ikoner. <br/><br />Komponenten finns inte med i designsystemet/zeroheight.',
+      },
+    },
+  },
   argTypes: {
     icon: {
       control: { type: 'select' },
@@ -35,6 +38,12 @@ const meta: Meta<VgrIconArgs> = {
     icon: 'check',
     size: 24,
   },
+  render: (args) => html`
+    <vgr-icon
+      .icon=${icons[args.icon]}
+      style="font-size: ${args.size}px"
+    ></vgr-icon>
+  `,
 };
 
 export default meta;
