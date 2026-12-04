@@ -27,10 +27,10 @@ const meta: Meta<VgrTextFieldArgs> = {
       description: {
         component: `
   Textfält med stöd för bl a label och stödtexter. 
-  
+  <br /><br />
+  <a href="https://design.vgregion.se/89f13106b/p/016a4f-textfalt" target="_blank">Länk till komponenten i designsystemet, zeroheight</a> 
+  <br /><br />
   ${disabledExplanation}
-
-  <a href="https://design.vgregion.se/89f13106b/p/235124-knapp" target="_blank">Länk till komponenten i designsystemet, zeroheight</a>
   `,
       },
     },

@@ -19,11 +19,11 @@ const meta: Meta<VgrRadioButtonArgs> = {
     docs: {
       description: {
         component: `
-    Radioknapp. Eventet \`vgrChange\` skickar \`{ value, checked }\`. 
-            
+  Radioknapp. Eventet \`vgrChange\` skickar \`{ value, checked }\`.
+  <br /><br />
+  <a href="https://design.vgregion.se/89f13106b/p/300556-radioknapp" target="_blank">Länk till komponenten i designsystemet, zeroheight</a> 
+  <br /><br />
   ${disabledExplanation}
-          
-    <a href="https://design.vgregion.se/89f13106b/p/300556-radioknapp" target="_blank">Länk till komponenten i designsystemet, zeroheight</a>
           `,
       },
     },

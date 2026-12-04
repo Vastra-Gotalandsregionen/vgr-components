@@ -25,12 +25,12 @@ const meta: Meta<VgrButtonArgs> = {
     docs: {
       description: {
         component: `
-  Knapp med stöd för ikoner och tillgänglighetsattribut. Vid användning av \`disabled\`, notera:
-
-${disabledExplanation}
-
-  <a href="https://design.vgregion.se/89f13106b/p/235124-knapp" target="_blank">Länk till komponenten i designsystemet, zeroheight</a>
-  `,
+   Knapp med stöd för ikoner och tillgänglighetsattribut.
+  <br /><br />
+  <a href="https://design.vgregion.se/89f13106b/p/235124-knapp" target="_blank">Länk till komponenten i designsystemet, zeroheight</a> 
+  <br /><br />
+  ${disabledExplanation}
+          `,
       },
     },
   },

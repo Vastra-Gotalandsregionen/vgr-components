@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
+import { disabledExplanation } from '../src/textHelpers';
 
 type CheckboxArgs = {
   label: string;
@@ -17,8 +18,13 @@ const meta: Meta<CheckboxArgs> = {
   parameters: {
     docs: {
       description: {
-        component:
-          'Kryssruta som kan ha undernivåer. Lägg `vgr-checkbox` inuti en annan för att bygga en hierarki: föräldern markerar alla undernivåer och visar ett mellanläge när bara några är valda. Eventet `vgrChange` skickar `{ value, checked }`. <br/><br/> <a href="https://design.vgregion.se/89f13106b/p/77cfd2-checkbox" target="_blank">Länk till komponenten i designsystemet, zeroheight</a>',
+        component: `
+  Kryssruta som kan ha undernivåer. Lägg \`vgr-checkbox\` inuti en annan för att bygga en hierarki: föräldern markerar alla undernivåer och visar ett mellanläge när bara några är valda. Eventet \`vgrChange\` skickar \`{ value, checked }\`.
+  <br /><br />
+  <a href="https://design.vgregion.se/89f13106b/p/77cfd2-checkbox" target="_blank">Länk till komponenten i designsystemet, zeroheight</a> 
+  <br /><br />
+  ${disabledExplanation}
+          `,
       },
     },
   },

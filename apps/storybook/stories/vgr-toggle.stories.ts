@@ -18,12 +18,12 @@ const meta: Meta<VgrToggleArgs> = {
     docs: {
       description: {
         component: `
-  Toggleknapp. Eventet \`vgrChange\` skickar \`{ value, checked }\`. 
-  
+  Toggleknapp. Eventet \`vgrChange\` skickar \`{ value, checked }\`.
+  <br /><br />
+  <a href="https://design.vgregion.se/89f13106b/p/14d47b-toggle" target="_blank">Länk till komponenten i designsystemet, zeroheight</a> 
+  <br /><br />
   ${disabledExplanation}
-
-  <a href="https://design.vgregion.se/89f13106b/p/14d47b-toggle" target="_blank">Länk till komponenten i designsystemet, zeroheight</a>
-`,
+          `,
       },
     },
   },
