@@ -71,6 +71,10 @@ export namespace Components {
          */
         "disabled": boolean;
         "label": string;
+        /**
+          * @default false
+         */
+        "multiple": boolean;
         "name"?: string;
         "srOnlyDisabledReason"?: string;
     }
@@ -370,6 +374,10 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         "label": string;
+        /**
+          * @default false
+         */
+        "multiple"?: boolean;
         "name"?: string;
         "onVgrChange"?: (event: VgrFileUploadCustomEvent<{ files: File[] }>) => void;
         "srOnlyDisabledReason"?: string;
@@ -488,6 +496,7 @@ declare namespace LocalJSX {
         "buttonText": string;
         "name": string;
         "accept": string;
+        "multiple": boolean;
         "disabled": boolean;
         "srOnlyDisabledReason": string;
     }

@@ -19,6 +19,7 @@ export class VgrFileUpload {
   @Prop() buttonText = 'Välj fil';
   @Prop() name?: string;
   @Prop() accept?: string;
+  @Prop() multiple = false;
   @Prop() disabled = false;
   @Prop() srOnlyDisabledReason?: string;
 
@@ -29,6 +30,11 @@ export class VgrFileUpload {
   private readonly handleChange = () => {
     this.files = Array.from(this.inputEl.files ?? []);
     this.vgrChange.emit({ files: this.files });
+  };
+
+  private readonly removeFile = file => {
+    console.log(this.files, file);
+    this.files = this.files.filter(_file => _file !== file);
   };
 
   private readonly handleClick = (event: MouseEvent) => {
@@ -55,7 +61,7 @@ export class VgrFileUpload {
         <label id={this.labelId} htmlFor={this.inputId} class={`text-base leading-6 ${textClasses}`}>
           {this.label}
         </label>
-        <div class="relative flex flex-wrap items-center gap-2">
+        <div class={`relative flex flex-wrap gap-2 ${this.files.length > 1 ? 'flex-col items-start' : 'flex-row items-center'}`}>
           <input
             type="file"
             class="peer sr-only"
@@ -68,18 +74,21 @@ export class VgrFileUpload {
             aria-disabled={this.disabled ? 'true' : undefined}
             aria-labelledby={`${this.labelId} ${this.buttonTextId}`}
             aria-describedby={describedBy}
+            multiple={this.multiple ?? undefined}
           />
           <label id={this.buttonTextId} htmlFor={this.inputId} class={buttonClasses}>
             <vgr-icon icon={plus} size={4} />
             {this.buttonText}
           </label>
           {this.files.length ? (
-            <ul>
+            <ul class={`flex gap-2 ${this.files.length > 1 ? 'flex-col items-start' : 'flex-row items-center'}`}>
               {this.files.map((file, i) => (
                 <li class="text-primary-action flex" key={`${this.fileNameId}-${i}`}>
                   <div class="py-2 px-3 rounded-l-file-upload bg-primary-action-variant">{file.name}</div>
                   <button
                     class={`cursor-pointer rounded-r-file-upload py-2 px-3 flex items-center justify-center bg-primary-action-variant hover:bg-neutral-text hover:text-neutral-text-inverted focus:outline-4 focus:outline-primary-base-surface-focus`}
+                    aria-label={`Ta bort fil med namn ${file.name}`}
+                    onClick={() => this.removeFile(file)}
                   >
                     <vgr-icon icon={bin} size={6} />
                   </button>
