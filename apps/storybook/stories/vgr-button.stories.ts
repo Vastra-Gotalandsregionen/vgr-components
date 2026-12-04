@@ -4,6 +4,7 @@ import {
   helpCircle,
   close,
 } from '../../../packages/core/src/assets/svgs.generated';
+import { disabledExplanation } from '../src/textHelpers';
 
 const icons = { none: undefined, helpCircle, close };
 
@@ -26,13 +27,7 @@ const meta: Meta<VgrButtonArgs> = {
         component: `
   Knapp med stöd för ikoner och tillgänglighetsattribut. Vid användning av \`disabled\`, notera:
 
-  <ol>
-  <li>Använd \`disabled\` sparsamt, helst bara när det absolut behövs.</li>
-  <li>Om man måste använda disabled rekommenderas starkt att kombinera det med en förklarande text i \`srOnlyDisabledReason\`. Den läses upp av skärmläsare.</li>
-  <li>För att kunna fokuseras vid tangentbordsnavigation får knappen attributet aria-disabled i stället för äkta disabled. Som du kommer märka går det alltså att tabba till en disabled knapp.</li>
-  </ol>
-
-  <a href="https://css-tricks.com/making-disabled-buttons-more-inclusive/" target="_blank">Lite goda tankar om disabled buttons</a>
+${disabledExplanation}
 
   <a href="https://design.vgregion.se/89f13106b/p/235124-knapp" target="_blank">Länk till komponenten i designsystemet, zeroheight</a>
   `,

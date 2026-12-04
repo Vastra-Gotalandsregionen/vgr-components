@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import type { VgrInfoContent } from '@vastra-gotalandsregionen/components-core';
 import { html } from 'lit';
+import { disabledExplanation } from '../src/textHelpers';
 
 interface VgrTextFieldArgs {
   type: 'text' | 'textarea' | 'number' | 'email' | 'password' | 'tel' | 'url';
@@ -25,13 +26,9 @@ const meta: Meta<VgrTextFieldArgs> = {
     docs: {
       description: {
         component: `
-  Textfält med stöd för bl a label och stödtexter. Vid användning av \`disabled\`, notera:
-
-  <ol>
-  <li>Använd \`disabled\` sparsamt och med eftertanke då det kan vara förvirrande ur tillgänglighetsperspektiv.</li>
-  <li>Om man måste använda disabled rekommenderas starkt att kombinera det med en förklarande text i \`srOnlyDisabledReason\`. Den läses upp av skärmläsare.</li>
-  <li>För att kunna fokuseras vid tangentbordsnavigation får fältet attributet aria-disabled i stället för äkta disabled. Som du kommer märka går det alltså att tabba till ett disabled fält.</li>
-  </ol>
+  Textfält med stöd för bl a label och stödtexter. 
+  
+  ${disabledExplanation}
 
   <a href="https://design.vgregion.se/89f13106b/p/235124-knapp" target="_blank">Länk till komponenten i designsystemet, zeroheight</a>
   `,
