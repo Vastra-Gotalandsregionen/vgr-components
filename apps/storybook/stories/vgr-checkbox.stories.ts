@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { html, nothing } from 'lit';
+import { html } from 'lit';
 
 type CheckboxArgs = {
   label: string;
@@ -13,7 +13,6 @@ type CheckboxArgs = {
 
 const meta: Meta<CheckboxArgs> = {
   title: 'Components/VgrCheckbox',
-  component: 'vgr-checkbox',
   tags: ['autodocs'],
   parameters: {
     docs: {

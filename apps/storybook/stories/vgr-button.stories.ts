@@ -11,6 +11,7 @@ interface VgrButtonArgs {
   variant: 'primary' | 'secondary';
   disabled: boolean;
   srOnlyDisabledReason: string;
+  type: 'button' | 'submit' | 'reset';
   text: string;
   vgrAriaLabel: string;
   icon: keyof typeof icons;
@@ -18,17 +19,24 @@ interface VgrButtonArgs {
 
 const meta: Meta<VgrButtonArgs> = {
   title: 'Components/VgrButton',
-  render: (args) => html`
-    <vgr-button
-      variant=${args.variant}
-      ?disabled=${args.disabled}
-      @vgrClick=${() => console.log('vgrClick fired')}
-      text=${args.text}
-      vgr-aria-label=${args.vgrAriaLabel}
-      .icon=${icons[args.icon]}
-    >
-    </vgr-button>
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `
+  Knapp med stöd för ikoner och tillgänglighetsattribut. Vid användning av \`disabled\`, notera:
+
+  <ol>
+  <li>Använd \`disabled\` sparsamt, helst bara när det absolut behövs.</li>
+  <li>Om man måste använda disabled rekommenderas starkt att kombinera det med en förklarande text i \`srOnlyDisabledReason\`. Den läses upp av skärmläsare.</li>
+  <li>För att kunna fokuseras vid tangentbordsnavigation får knappen attributet aria-disabled i stället för äkta disabled. Som du kommer märka går det alltså att tabba till en disabled knapp.</li>
+  </ol>
+
+  <a href="https://css-tricks.com/making-disabled-buttons-more-inclusive/" target="_blank">Lite goda tankar om disabled buttons</a>
   `,
+      },
+    },
+  },
   argTypes: {
     variant: {
       control: { type: 'select' },
@@ -40,6 +48,10 @@ const meta: Meta<VgrButtonArgs> = {
       description:
         'Förklaring som bara läses upp av skärmläsare. Visas bara när knappen är inaktiv.',
     },
+    type: {
+      control: { type: 'select' },
+      options: ['button', 'submit', 'reset'],
+    },
     text: { control: { type: 'text' } },
     vgrAriaLabel: { control: { type: 'text' } },
     icon: {
@@ -49,22 +61,38 @@ const meta: Meta<VgrButtonArgs> = {
   },
   args: {
     variant: 'primary',
+    type: 'button',
     disabled: false,
     srOnlyDisabledReason: '',
     text: 'Klicka här',
     vgrAriaLabel: 'Klicka här för att gå vidare',
     icon: 'none',
   },
+  render: (args) => html`
+    <vgr-button
+      variant=${args.variant}
+      ?disabled=${args.disabled}
+      @vgrClick=${() => console.log('vgrClick fired')}
+      text=${args.text}
+      vgr-aria-label=${args.vgrAriaLabel}
+      .icon=${icons[args.icon]}
+      .type=${args.type}
+    >
+    </vgr-button>
+  `,
 };
 
 export default meta;
+
 type Story = StoryObj<VgrButtonArgs>;
 
 export const Default: Story = {};
+
 export const Disabled: Story = {
   args: {
     disabled: true,
     srOnlyDisabledReason: 'Fyll i alla obligatoriska fält först.',
   },
 };
+
 export const WithIcon: Story = { args: { icon: 'helpCircle' } };
