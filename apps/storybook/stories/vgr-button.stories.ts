@@ -1,8 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit-html';
-import { arrowRight, check, plus } from '../src/placeholder-icons';
+import {
+  helpCircle,
+  close,
+} from '../../../packages/core/src/assets/svgs.generated';
 
-const icons = { none: undefined, arrowRight, check, plus };
+const icons = { none: undefined, helpCircle, close };
 
 interface VgrButtonArgs {
   variant: 'primary' | 'secondary';
@@ -41,7 +44,7 @@ const meta: Meta<VgrButtonArgs> = {
     vgrAriaLabel: { control: { type: 'text' } },
     icon: {
       control: { type: 'select' },
-      options: ['none', 'arrowRight', 'check', 'plus'],
+      options: ['none', 'helpCircle', 'close'],
     },
   },
   args: {
@@ -64,4 +67,4 @@ export const Disabled: Story = {
     srOnlyDisabledReason: 'Fyll i alla obligatoriska fält först.',
   },
 };
-export const WithIcon: Story = { args: { icon: 'arrowRight' } };
+export const WithIcon: Story = { args: { icon: 'helpCircle' } };

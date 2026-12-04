@@ -1,8 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit-html';
-import { arrowRight, check, plus } from '../src/placeholder-icons';
+import {
+  helpCircle,
+  close,
+  check,
+} from '../../../packages/core/src/assets/svgs.generated';
 
-const icons = { arrowRight, check, plus };
+const icons = { helpCircle, check, close };
 
 interface VgrIconArgs {
   icon: keyof typeof icons;
@@ -12,17 +16,23 @@ interface VgrIconArgs {
 const meta: Meta<VgrIconArgs> = {
   title: 'Components/VgrIcon',
   render: (args) => html`
-    <vgr-icon .icon=${icons[args.icon]} style="font-size: ${args.size}px"></vgr-icon>
+    <vgr-icon
+      .icon=${icons[args.icon]}
+      style="font-size: ${args.size}px"
+    ></vgr-icon>
   `,
   argTypes: {
     icon: {
       control: { type: 'select' },
-      options: ['arrowRight', 'check', 'plus'],
+      options: ['helpCircle', 'check', 'close'],
     },
-    size: { control: { type: 'number' }, description: 'Font size in px. The icon is 1em.' },
+    size: {
+      control: { type: 'number' },
+      description: 'Font size in px. The icon is 1em.',
+    },
   },
   args: {
-    icon: 'arrowRight',
+    icon: 'check',
     size: 24,
   },
 };
@@ -36,18 +46,12 @@ export const Sizes: Story = {
   render: () => html`
     <div style="display: flex; align-items: center; gap: 16px;">
       ${[16, 24, 32, 48].map(
-        (size) => html`<vgr-icon .icon=${arrowRight} style="font-size: ${size}px"></vgr-icon>`,
+        (size) =>
+          html`<vgr-icon
+            .icon=${check}
+            style="font-size: ${size}px"
+          ></vgr-icon>`
       )}
-    </div>
-  `,
-};
-
-export const Placeholders: Story = {
-  render: () => html`
-    <div style="display: flex; align-items: center; gap: 16px; font-size: 32px;">
-      <vgr-icon .icon=${arrowRight}></vgr-icon>
-      <vgr-icon .icon=${check}></vgr-icon>
-      <vgr-icon .icon=${plus}></vgr-icon>
     </div>
   `,
 };
