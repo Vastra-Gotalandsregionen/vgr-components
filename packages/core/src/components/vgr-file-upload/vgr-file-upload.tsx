@@ -1,5 +1,5 @@
 import { Component, Event, EventEmitter, Host, Prop, State, h } from '@stencil/core';
-import { plus } from '../../assets/svgs.generated';
+import { bin, plus } from '../../assets/svgs.generated';
 
 let idCount = 0;
 
@@ -43,13 +43,15 @@ export class VgrFileUpload {
     const textClasses = this.disabled ? 'text-neutral-disabled' : 'text-neutral-text';
 
     const buttonClasses = [
-      'inline-flex gap-3 items-center rounded border-2 px-4 py-2 text-base leading-6',
+      'inline-flex gap-3 items-center rounded-file-upload border-2 px-4 py-3 text-base leading-6',
       'peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-primary-base-30',
-      this.disabled ? 'border-neutral-disabled text-neutral-disabled cursor-not-allowed' : 'border-primary-action text-primary-action cursor-pointer peer-hover:underline',
+      this.disabled
+        ? 'border-neutral-disabled text-neutral-disabled cursor-not-allowed'
+        : 'border-primary-action text-primary-action cursor-pointer peer-hover:text-neutral-text peer-hover:border-neutral-text',
     ].join(' ');
 
     return (
-      <Host class="flex flex-col items-start gap-1">
+      <Host class="flex flex-col items-start gap-1 font-bold">
         <label id={this.labelId} htmlFor={this.inputId} class={`text-base leading-6 ${textClasses}`}>
           {this.label}
         </label>
@@ -71,9 +73,24 @@ export class VgrFileUpload {
             <vgr-icon icon={plus} size={4} />
             {this.buttonText}
           </label>
-          <span id={this.fileNameId} class={textClasses}>
-            {this.files.length ? this.files.map(file => file.name).join(', ') : 'Ingen fil vald'}
-          </span>
+          {this.files.length ? (
+            <ul>
+              {this.files.map((file, i) => (
+                <li class="text-primary-action flex" key={`${this.fileNameId}-${i}`}>
+                  <div class="py-2 px-3 rounded-l-file-upload bg-primary-action-variant">{file.name}</div>
+                  <button
+                    class={`cursor-pointer rounded-r-file-upload py-2 px-3 flex items-center justify-center bg-primary-action-variant hover:bg-neutral-text hover:text-neutral-text-inverted focus:outline-4 focus:outline-primary-base-surface-focus`}
+                  >
+                    <vgr-icon icon={bin} size={6} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <span id={this.fileNameId} class={`font-normal text-neutral-text-variant ${textClasses}`}>
+              {'Ingen fil vald'}
+            </span>
+          )}
         </div>
         {hasReason && (
           <span id={this.reasonId} class="sr-only">

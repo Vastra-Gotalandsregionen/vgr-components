@@ -51,7 +51,7 @@ export class VgrButton {
       secondary: `
         bg-transparent
         border-2
-        ${this.disabled ? 'text-neutral-disabled border-neutral-disabled' : 'text-primary-action border-primary-action hover:text-neutral-text'}
+        ${this.disabled ? 'text-neutral-disabled border-neutral-disabled' : 'text-primary-action border-primary-action hover:text-neutral-text hover:border-neutral-text'}
         focus-visible:outline-4
         focus-visible:outline-offset-0
         focus-visible:outline-primary-base-surface-focus
