@@ -10,50 +10,17 @@ interface VgrChoiceGroupArgs {
   optional: boolean;
 }
 
-const renderGroup = (
-  args: VgrChoiceGroupArgs,
-  name: string,
-  options: { disabledOption?: boolean; checkedValue?: string } = {}
-) => html`
-  <vgr-choice-group
-    label=${args.label}
-    help-text=${ifDefined(args.helpText || undefined)}
-    error=${ifDefined(args.error || undefined)}
-    ?required=${args.required}
-    ?optional=${args.optional}
-  >
-    <vgr-radio-button
-      name=${name}
-      value="red"
-      label="Röd"
-      ?checked=${options.checkedValue === 'red'}
-    ></vgr-radio-button>
-    <vgr-radio-button
-      name=${name}
-      value="green"
-      label="Grön"
-      ?checked=${options.checkedValue === 'green'}
-    ></vgr-radio-button>
-    <vgr-radio-button
-      name=${name}
-      value="blue"
-      label="Blå"
-      ?disabled=${options.disabledOption}
-      sr-only-disabled-reason=${ifDefined(options.disabledOption ? 'Blå är slut' : undefined)}
-    ></vgr-radio-button>
-    <vgr-radio-button
-      name=${name}
-      value="yellow"
-      label="Gul"
-      ?checked=${options.checkedValue === 'yellow'}
-    ></vgr-radio-button>
-  </vgr-choice-group>
-`;
-
 const meta: Meta<VgrChoiceGroupArgs> = {
   title: 'Components/VgrChoiceGroup',
-  component: 'vgr-choice-group',
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Wrapper-komponent för inputs. Renderar ett `fieldset` och erbjuder props för label, felhantering, stödtexter osv. `label` är inte en tvingande prop men rekommenderas. I dagsläget har komponenten testats för att funka med `VgrCheckbox` och `VgrRadioButton`. <br/><br />Komponenten finns inte med i designsystemet/zeroheight utan har skapats som en stödkomponent för att gruppera inmatningsfält. Den följer dock designsystemets riktlinjer.',
+      },
+    },
+  },
   argTypes: {
     label: { control: { type: 'text' } },
     helpText: { control: { type: 'text' } },
@@ -104,3 +71,43 @@ export const WithDisabledOption: Story = {
       checkedValue: 'green',
     }),
 };
+
+const renderGroup = (
+  args: VgrChoiceGroupArgs,
+  name: string,
+  options: { disabledOption?: boolean; checkedValue?: string } = {}
+) => html`
+  <vgr-choice-group
+    label=${args.label}
+    help-text=${ifDefined(args.helpText || undefined)}
+    error=${ifDefined(args.error || undefined)}
+    ?required=${args.required}
+    ?optional=${args.optional}
+  >
+    <vgr-radio-button
+      name=${name}
+      value="red"
+      label="Röd"
+      ?checked=${options.checkedValue === 'red'}
+    ></vgr-radio-button>
+    <vgr-radio-button
+      name=${name}
+      value="green"
+      label="Grön"
+      ?checked=${options.checkedValue === 'green'}
+    ></vgr-radio-button>
+    <vgr-radio-button
+      name=${name}
+      value="blue"
+      label="Blå"
+      ?disabled=${options.disabledOption}
+      sr-only-disabled-reason=${ifDefined(options.disabledOption ? 'Blå är slut' : undefined)}
+    ></vgr-radio-button>
+    <vgr-radio-button
+      name=${name}
+      value="yellow"
+      label="Gul"
+      ?checked=${options.checkedValue === 'yellow'}
+    ></vgr-radio-button>
+  </vgr-choice-group>
+`;

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import type { VgrInfoContent } from '@vastra-gotalandsregionen/components-core';
 import { html } from 'lit';
+import { disabledExplanation } from '../src/textHelpers';
 
 interface VgrTextFieldArgs {
   type: 'text' | 'textarea' | 'number' | 'email' | 'password' | 'tel' | 'url';
@@ -20,8 +21,20 @@ interface VgrTextFieldArgs {
 
 const meta: Meta<VgrTextFieldArgs> = {
   title: 'Components/VgrTextField',
-  component: 'vgr-text-field',
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `
+  Textfält med stöd för bl a label och stödtexter. 
+  <br /><br />
+  <a href="https://design.vgregion.se/89f13106b/p/016a4f-textfalt" target="_blank">Länk till komponenten i designsystemet, zeroheight</a> 
+  <br /><br />
+  ${disabledExplanation}
+  `,
+      },
+    },
+  },
   argTypes: {
     type: {
       control: 'select',
@@ -96,6 +109,7 @@ const meta: Meta<VgrTextFieldArgs> = {
 };
 
 export default meta;
+
 type Story = StoryObj<VgrTextFieldArgs>;
 
 export const Default: Story = {};
@@ -157,7 +171,7 @@ export const Disabled: Story = {
   },
 };
 
-export const Textarea: Story = {
+export const TextareaType: Story = {
   args: {
     type: 'textarea',
     label: 'Meddelande',
@@ -166,10 +180,10 @@ export const Textarea: Story = {
   },
 };
 
-export const Password: Story = {
+export const PasswordType: Story = {
   args: { type: 'password', label: 'Lösenord', required: true },
 };
 
-export const Number: Story = {
+export const NumberType: Story = {
   args: { type: 'number', label: 'Antal', value: '3' },
 };

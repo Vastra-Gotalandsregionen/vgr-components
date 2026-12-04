@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import { disabledExplanation } from '../src/textHelpers';
 
 interface VgrToggleArgs {
   disabled: boolean;
@@ -12,8 +13,20 @@ interface VgrToggleArgs {
 
 const meta: Meta<VgrToggleArgs> = {
   title: 'Components/VgrToggle',
-  component: 'vgr-toggle',
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `
+  Toggleknapp. Eventet \`vgrChange\` skickar \`{ value, checked }\`.
+  <br /><br />
+  <a href="https://design.vgregion.se/89f13106b/p/14d47b-toggle" target="_blank">Länk till komponenten i designsystemet, zeroheight</a> 
+  <br /><br />
+  ${disabledExplanation}
+          `,
+      },
+    },
+  },
   argTypes: {
     disabled: { control: { type: 'boolean' } },
     srOnlyDisabledReason: { control: { type: 'text' } },

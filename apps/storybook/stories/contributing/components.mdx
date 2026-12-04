@@ -44,7 +44,7 @@ Det här är besluten som gäller för alla komponenter. Följ dem om det inte f
 
 ## Ikoner
 
-Det finns tre sorters ikoner i projektet, och det är viktigt att inte blanda ihop dem.
+Det finns två sorters ikoner i projektet, och det är viktigt att inte blanda ihop dem.
 
 ### Ikoner från vgr-icons
 
@@ -52,7 +52,7 @@ Designsystemets ikonbibliotek ligger i ett separat, privat paket. Ikonerna är l
 
 ### Ikoner som en komponent själv behöver
 
-Vissa ikoner är del av komponenten, till exempel frågetecknet i hjälpikoner eller krysset som används till Stäng-knappar. Dessa är relativt få och följer med paketet till konsumenterna. Vid behov, lägg till en ny ikon såhär:
+Vissa ikoner är del av komponenten, till exempel frågetecknet i hjälpikoner eller krysset som används till Stäng-knappar. Dessa är relativt få och följer med detta paket till konsumenterna. Vid behov, lägg till en ny ikon såhär:
 
 1. Skaffa ikonfilen genom att exportera från Figma, du hittar den i prototypen för den komponent du bygger. Om du är osäker på vilken som gäller, kolla med UX-teamet.
 2. Lägg SVG-filen i `packages/core/src/assets/`. Filnamnet bestämmer namnet i koden, så `help_circle.svg` blir `helpCircle`. Döp filen till något konventionellt, och i snake_case.
@@ -68,15 +68,11 @@ import { helpCircle } from '../../assets/svgs.generated';
 
 Skriptet skriver `svgs.generated.ts`, som checkas in. SVG-filerna är källan till den, så ta aldrig bort dem. Skriptet stoppar bygget om en SVG saknar `viewBox` eller innehåller vissa reserverade ord.
 
-### Ikoner från placeholder-icons
-
-Just för Storybook och sandlådorna används egenritade placeholder-ikoner, se `placeholder-icons.ts`, de är inte avsedda för riktiga projekt överhuvudtaget.
-
 ### Hur du vet vilken du ska använda
 
 - Är ikonen en fast del av komponenten, alltså något som komponenten inte fungerar utan? Då ligger den i `assets`.
 - Är det konsumenten som ska välja ikonen? Då kommer den från vgr-icons, via en `icon`-prop. Kopiera aldrig en ikon från vgr-icons till `assets`.
-- Behövs det en ikon i en komponent-story i Storybook? Importera då en av placeholder-icons-exporterna.
+- Behövs en ikon till en Storybook-story, t ex som i VgrButton? Även då importeras ikonen från `assets`.
 
 ## Bygga ny komponent
 
@@ -98,7 +94,7 @@ npm run generate
 
 5. Glöm inte köra `npm run build:all` när du jobbat klart i komponentfilen.
 
-6. Skriv en story för komponenten i `apps/storybook`, en per tillstånd (t.ex. `Default`, `Disabled`). Titta på `vgr-button.stories.ts` som förlaga. Kör `npm run build:core` först, så att komponenten finns i `dist/`, och starta om Storybook om det redan kör. Props som inte är enkla strängar sätts med punkt (`.icon=${...}`). Använd placeholder-ikoner från `placeholder-icons.ts`, de riktiga ikonerna har vi inte tillgång till i det här repot.
+6. Skriv en story för komponenten i `apps/storybook`, en per tillstånd (t.ex. `Default`, `Disabled`). Titta på `vgr-button.stories.ts` som förlaga. Kör `npm run build:core` först, så att komponenten finns i `dist/`, och starta om Storybook om det redan kör. Props som inte är enkla strängar sätts med punkt (`.icon=${...}`).
 
 7. Kontrollera att komponenten fungerar för alla 3 ramverk. Använd gärna sandbox-apparna i det här repot till det, eftersom det gör det lättare att testa för den som ska granska din komponent.
 

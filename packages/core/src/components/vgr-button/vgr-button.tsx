@@ -6,7 +6,6 @@ let idCount = 0;
 
 @Component({
   tag: 'vgr-button',
-  styleUrl: 'vgr-button.css',
   scoped: true,
 })
 export class VgrButton {

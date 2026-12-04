@@ -1,13 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit-html';
-import { arrowRight, check, plus } from '../src/placeholder-icons';
+import {
+  helpCircle,
+  close,
+} from '../../../packages/core/src/assets/svgs.generated';
+import { disabledExplanation } from '../src/textHelpers';
 
-const icons = { none: undefined, arrowRight, check, plus };
+const icons = { none: undefined, helpCircle, close };
 
 interface VgrButtonArgs {
   variant: 'primary' | 'secondary';
   disabled: boolean;
   srOnlyDisabledReason: string;
+  type: 'button' | 'submit' | 'reset';
   text: string;
   vgrAriaLabel: string;
   icon: keyof typeof icons;
@@ -15,17 +20,20 @@ interface VgrButtonArgs {
 
 const meta: Meta<VgrButtonArgs> = {
   title: 'Components/VgrButton',
-  render: (args) => html`
-    <vgr-button
-      variant=${args.variant}
-      ?disabled=${args.disabled}
-      @vgrClick=${() => console.log('vgrClick fired')}
-      text=${args.text}
-      vgr-aria-label=${args.vgrAriaLabel}
-      .icon=${icons[args.icon]}
-    >
-    </vgr-button>
-  `,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `
+   Knapp med stöd för ikoner och tillgänglighetsattribut.
+  <br /><br />
+  <a href="https://design.vgregion.se/89f13106b/p/235124-knapp" target="_blank">Länk till komponenten i designsystemet, zeroheight</a> 
+  <br /><br />
+  ${disabledExplanation}
+          `,
+      },
+    },
+  },
   argTypes: {
     variant: {
       control: { type: 'select' },
@@ -37,31 +45,51 @@ const meta: Meta<VgrButtonArgs> = {
       description:
         'Förklaring som bara läses upp av skärmläsare. Visas bara när knappen är inaktiv.',
     },
+    type: {
+      control: { type: 'select' },
+      options: ['button', 'submit', 'reset'],
+    },
     text: { control: { type: 'text' } },
     vgrAriaLabel: { control: { type: 'text' } },
     icon: {
       control: { type: 'select' },
-      options: ['none', 'arrowRight', 'check', 'plus'],
+      options: ['none', 'helpCircle', 'close'],
     },
   },
   args: {
     variant: 'primary',
+    type: 'button',
     disabled: false,
     srOnlyDisabledReason: '',
     text: 'Klicka här',
     vgrAriaLabel: 'Klicka här för att gå vidare',
     icon: 'none',
   },
+  render: (args) => html`
+    <vgr-button
+      variant=${args.variant}
+      ?disabled=${args.disabled}
+      @vgrClick=${() => console.log('vgrClick fired')}
+      text=${args.text}
+      vgr-aria-label=${args.vgrAriaLabel}
+      .icon=${icons[args.icon]}
+      .type=${args.type}
+    >
+    </vgr-button>
+  `,
 };
 
 export default meta;
+
 type Story = StoryObj<VgrButtonArgs>;
 
 export const Default: Story = {};
+
 export const Disabled: Story = {
   args: {
     disabled: true,
     srOnlyDisabledReason: 'Fyll i alla obligatoriska fält först.',
   },
 };
-export const WithIcon: Story = { args: { icon: 'arrowRight' } };
+
+export const WithIcon: Story = { args: { icon: 'helpCircle' } };

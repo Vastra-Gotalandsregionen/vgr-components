@@ -70,7 +70,19 @@ import { html } from 'lit';
 
 const meta: Meta = {
   title: 'Components/${className}',
-  component: '${tag}',
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Beskrivning av komponenten',
+      },
+    },
+  },
+  argTypes: {
+  },
+  args: {
+  },
   render: () => html\`<${tag}></${tag}>\`,
 };
 
