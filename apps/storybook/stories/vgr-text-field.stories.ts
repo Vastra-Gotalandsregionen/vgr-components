@@ -20,8 +20,24 @@ interface VgrTextFieldArgs {
 
 const meta: Meta<VgrTextFieldArgs> = {
   title: 'Components/VgrTextField',
-  component: 'vgr-text-field',
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `
+  Textfält med stöd för bl a label och stödtexter. Vid användning av \`disabled\`, notera:
+
+  <ol>
+  <li>Använd \`disabled\` sparsamt och med eftertanke då det kan vara förvirrande ur tillgänglighetsperspektiv.</li>
+  <li>Om man måste använda disabled rekommenderas starkt att kombinera det med en förklarande text i \`srOnlyDisabledReason\`. Den läses upp av skärmläsare.</li>
+  <li>För att kunna fokuseras vid tangentbordsnavigation får fältet attributet aria-disabled i stället för äkta disabled. Som du kommer märka går det alltså att tabba till ett disabled fält.</li>
+  </ol>
+
+  <a href="https://design.vgregion.se/89f13106b/p/235124-knapp" target="_blank">Länk till komponenten i designsystemet, zeroheight</a>
+  `,
+      },
+    },
+  },
   argTypes: {
     type: {
       control: 'select',
@@ -96,6 +112,7 @@ const meta: Meta<VgrTextFieldArgs> = {
 };
 
 export default meta;
+
 type Story = StoryObj<VgrTextFieldArgs>;
 
 export const Default: Story = {};
@@ -157,7 +174,7 @@ export const Disabled: Story = {
   },
 };
 
-export const Textarea: Story = {
+export const TextareaType: Story = {
   args: {
     type: 'textarea',
     label: 'Meddelande',
@@ -166,10 +183,10 @@ export const Textarea: Story = {
   },
 };
 
-export const Password: Story = {
+export const PasswordType: Story = {
   args: { type: 'password', label: 'Lösenord', required: true },
 };
 
-export const Number: Story = {
+export const NumberType: Story = {
   args: { type: 'number', label: 'Antal', value: '3' },
 };
