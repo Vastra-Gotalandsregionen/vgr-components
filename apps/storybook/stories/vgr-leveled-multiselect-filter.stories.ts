@@ -32,7 +32,7 @@ const meta: Meta<FilterArgs> = {
     docs: {
       description: {
         component:
-          'Filter med flerval i flera nivåer. Lägg `vgr-checkbox` inuti komponenten och nästla dem för att skapa undernivåer. Alla nivåer blir hopfällbara. Finns det fler toppnivåer än `initialVisible` visas knappen ”Visa fler”. Lyssna på `vgrChange` för att veta vad som valts.',
+          'Filter med flerval i flera nivåer. Lägg `vgr-checkbox` inuti komponenten och nästla dem för att skapa undernivåer. Alla nivåer blir hopfällbara. Finns det fler toppnivåer än `initialVisible` visas knappen ”Visa fler”. Lyssna på `vgrChange` för att veta vad som valts. <br/><br/> <a href="https://design.vgregion.se/89f13106b/p/38ec6b-flervalsfilter-med-nivaer" target="_blank">Länk till komponenten i designsystemet, zeroheight</a>',
       },
     },
   },

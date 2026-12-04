@@ -9,8 +9,15 @@ interface VgrHelpIconAndTextArgs {
 
 const meta: Meta<VgrHelpIconAndTextArgs> = {
   title: 'Components/VgrHelpIconAndText',
-  component: 'vgr-help-icon-and-text',
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Komponent som innehåller ikonknapp och informationsruta som visas/döljs vid klick. <br/><br/> <a href="https://design.vgregion.se/89f13106b/p/750cf6-hjalpikon-med-hjalptext" target="_blank">Länk till komponenten i designsystemet, zeroheight</a>',
+      },
+    },
+  },
   argTypes: {
     info: {
       control: 'object',

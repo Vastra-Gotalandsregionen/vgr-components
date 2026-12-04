@@ -33,6 +33,8 @@ const meta: Meta<VgrButtonArgs> = {
   </ol>
 
   <a href="https://css-tricks.com/making-disabled-buttons-more-inclusive/" target="_blank">Lite goda tankar om disabled buttons</a>
+
+  <a href="https://design.vgregion.se/89f13106b/p/235124-knapp" target="_blank">Länk till komponenten i designsystemet, zeroheight</a>
   `,
       },
     },

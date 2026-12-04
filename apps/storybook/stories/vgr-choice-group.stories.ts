@@ -17,7 +17,7 @@ const meta: Meta<VgrChoiceGroupArgs> = {
     docs: {
       description: {
         component:
-          'Wrapper-komponent för inputs. Renderar ett `fieldset` och erbjuder props för label, felhantering, stödtexter osv. `label` är inte en tvingande prop men rekommenderas. I dagsläget har komponenten testats för att funka med `VgrCheckbox` och `VgrRadioButton`.',
+          'Wrapper-komponent för inputs. Renderar ett `fieldset` och erbjuder props för label, felhantering, stödtexter osv. `label` är inte en tvingande prop men rekommenderas. I dagsläget har komponenten testats för att funka med `VgrCheckbox` och `VgrRadioButton`. <br/><br />Komponenten finns inte med i designsystemet/zeroheight utan har skapats som en stödkomponent för att gruppera inmatningsfält. Den följer dock designsystemets riktlinjer.',
       },
     },
   },
