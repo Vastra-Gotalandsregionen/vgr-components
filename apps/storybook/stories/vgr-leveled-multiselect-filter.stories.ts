@@ -6,27 +6,8 @@ type FilterArgs = {
   itemCount: number;
 };
 
-const renderItem = (number: number) => html`
-  <vgr-checkbox label="Kategori ${number}" value="category-${number}">
-    <vgr-checkbox
-      label="Underkategori ${number}.1"
-      value="category-${number}-1"
-    >
-      <vgr-checkbox
-        label="Underkategori ${number}.1.1"
-        value="category-${number}-1-1"
-      ></vgr-checkbox>
-    </vgr-checkbox>
-    <vgr-checkbox
-      label="Underkategori ${number}.2"
-      value="category-${number}-2"
-    ></vgr-checkbox>
-  </vgr-checkbox>
-`;
-
 const meta: Meta<FilterArgs> = {
   title: 'Components/VgrLeveledMultiSelectFilter',
-  component: 'vgr-leveled-multiselect-filter',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -64,3 +45,21 @@ export const FewItems: Story = {
 export const CustomInitialVisible: Story = {
   args: { initialVisible: 3 },
 };
+
+const renderItem = (number: number) => html`
+  <vgr-checkbox label="Kategori ${number}" value="category-${number}">
+    <vgr-checkbox
+      label="Underkategori ${number}.1"
+      value="category-${number}-1"
+    >
+      <vgr-checkbox
+        label="Underkategori ${number}.1.1"
+        value="category-${number}-1-1"
+      ></vgr-checkbox>
+    </vgr-checkbox>
+    <vgr-checkbox
+      label="Underkategori ${number}.2"
+      value="category-${number}-2"
+    ></vgr-checkbox>
+  </vgr-checkbox>
+`;
