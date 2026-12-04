@@ -8,7 +8,7 @@ const storiesDir = resolve(coreDir, '../../apps/storybook/stories');
 
 async function askForName() {
   const readline = createInterface({ input: process.stdin, output: process.stdout });
-  const answer = await readline.question('Component name (e.g. vgr-my-component): ');
+  const answer = await readline.question('Komponentnamn (t ex vgr-my-component): ');
   readline.close();
   return answer;
 }
@@ -16,7 +16,7 @@ async function askForName() {
 const tag = (process.argv[2] ?? (await askForName())).trim();
 
 if (!/^vgr(-[a-z0-9]+)+$/.test(tag)) {
-  console.error(`Invalid name "${tag}". Use the format vgr-my-component.`);
+  console.error(`Ogiltigt namn "${tag}". Använd formatet vgr-my-component.`);
   process.exit(1);
 }
 
@@ -33,7 +33,7 @@ const storyFile = join(storiesDir, `${tag}.stories.ts`);
 const existing = [componentDir, storyFile].filter(path => existsSync(path));
 
 if (existing.length) {
-  console.error(`Already exists:\n${existing.join('\n')}`);
+  console.error(`Existerar redan:\n${existing.join('\n')}`);
   process.exit(1);
 }
 
@@ -90,5 +90,5 @@ for (const [file, content] of [
   [storyFile, story],
 ]) {
   writeFileSync(file, content, { flag: 'wx' });
-  console.log(`Created ${file}`);
+  console.log(`Skapade ${file} ✨`);
 }
