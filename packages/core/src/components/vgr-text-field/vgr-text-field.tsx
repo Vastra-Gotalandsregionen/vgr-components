@@ -1,5 +1,6 @@
 import { Component, Host, Prop, h } from '@stencil/core';
 import { VgrInfoContent } from '../../types/vgr-info-content';
+import { InputMessage } from '../../shared/input-message';
 
 let idCount = 0;
 
@@ -114,14 +115,14 @@ export class VgrTextField {
             <input type={this.type} value={this.value} {...sharedProps} />
           )}
           {showHelp && (
-            <p id={helperId} class="block text-neutral-text-variant mt-2 leading-text-field-help-text">
+            <InputMessage type="help" id={helperId}>
               {this.helpText}
-            </p>
+            </InputMessage>
           )}
           {showError && (
-            <p id={errorId} class="block text-status-error-text mt-2 leading-text-field-help-text">
-              *{this.error}
-            </p>
+            <InputMessage type="error" id={errorId}>
+              {this.error}
+            </InputMessage>
           )}
           {showDisabledReason && (
             <span id={disabledReasonId} class="sr-only">
