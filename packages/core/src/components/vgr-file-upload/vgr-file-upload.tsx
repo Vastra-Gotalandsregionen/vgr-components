@@ -16,13 +16,14 @@ export class VgrFileUpload {
   private readonly reasonId = `${this.inputId}-reason`;
   private inputEl?: HTMLInputElement;
 
-  @Prop() label!: string;
+  @Prop() label?: string;
   @Prop() buttonText = 'Välj fil';
   @Prop() name?: string;
   @Prop() accept?: string;
   @Prop() multiple = false;
   @Prop() disabled = false;
   @Prop() srOnlyDisabledReason?: string;
+  @Prop() vgrAriaLabel?: string;
 
   @State() files: File[] = [];
 
@@ -96,11 +97,15 @@ export class VgrFileUpload {
     const removeButtonClasses =
       'cursor-pointer rounded-r-file-upload py-2 px-3 flex items-center justify-center bg-primary-action-variant hover:bg-neutral-text hover:text-neutral-text-inverted focus:outline-4 focus:outline-primary-base-surface-focus';
 
+    const labelledBy = this.vgrAriaLabel ? undefined : [this.label ? this.labelId : undefined, this.buttonTextId].filter(Boolean).join(' ');
+
     return (
       <Host class="flex flex-col items-start gap-1 font-bold">
-        <span id={this.labelId} class={`text-base leading-6 text-neutral-text`}>
-          {this.label}
-        </span>
+        {this.label && (
+          <span id={this.labelId} class={`text-base leading-6 text-neutral-text`}>
+            {this.label}
+          </span>
+        )}
         <div class={`relative flex flex-wrap gap-2 ${listClasses}`}>
           <input
             type="file"
@@ -112,7 +117,8 @@ export class VgrFileUpload {
             onClick={this.handleClick}
             ref={el => (this.inputEl = el)}
             aria-disabled={this.disabled ? 'true' : undefined}
-            aria-labelledby={`${this.labelId} ${this.buttonTextId}`}
+            aria-labelledby={labelledBy}
+            aria-label={this.vgrAriaLabel}
             aria-describedby={describedBy}
             multiple={this.multiple ?? undefined}
           />

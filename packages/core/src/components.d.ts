@@ -70,13 +70,14 @@ export namespace Components {
           * @default false
          */
         "disabled": boolean;
-        "label": string;
+        "label"?: string;
         /**
           * @default false
          */
         "multiple": boolean;
         "name"?: string;
         "srOnlyDisabledReason"?: string;
+        "vgrAriaLabel"?: string;
     }
     interface VgrHelpIconAndText {
         "info"?: VgrInfoContent;
@@ -373,7 +374,7 @@ declare namespace LocalJSX {
           * @default false
          */
         "disabled"?: boolean;
-        "label": string;
+        "label"?: string;
         /**
           * @default false
          */
@@ -381,6 +382,7 @@ declare namespace LocalJSX {
         "name"?: string;
         "onVgrChange"?: (event: VgrFileUploadCustomEvent<{ files: File[] }>) => void;
         "srOnlyDisabledReason"?: string;
+        "vgrAriaLabel"?: string;
     }
     interface VgrHelpIconAndText {
         "info"?: VgrInfoContent;
@@ -499,6 +501,7 @@ declare namespace LocalJSX {
         "multiple": boolean;
         "disabled": boolean;
         "srOnlyDisabledReason": string;
+        "vgrAriaLabel": string;
     }
     interface VgrHelpIconAndTextAttributes {
         "vgrAriaLabel": string;
@@ -544,7 +547,7 @@ declare namespace LocalJSX {
         "vgr-button": Omit<VgrButton, keyof VgrButtonAttributes> & { [K in keyof VgrButton & keyof VgrButtonAttributes]?: VgrButton[K] } & { [K in keyof VgrButton & keyof VgrButtonAttributes as `attr:${K}`]?: VgrButtonAttributes[K] } & { [K in keyof VgrButton & keyof VgrButtonAttributes as `prop:${K}`]?: VgrButton[K] } & OneOf<"text", VgrButton["text"], VgrButtonAttributes["text"]>;
         "vgr-checkbox": Omit<VgrCheckbox, keyof VgrCheckboxAttributes> & { [K in keyof VgrCheckbox & keyof VgrCheckboxAttributes]?: VgrCheckbox[K] } & { [K in keyof VgrCheckbox & keyof VgrCheckboxAttributes as `attr:${K}`]?: VgrCheckboxAttributes[K] } & { [K in keyof VgrCheckbox & keyof VgrCheckboxAttributes as `prop:${K}`]?: VgrCheckbox[K] } & OneOf<"label", VgrCheckbox["label"], VgrCheckboxAttributes["label"]>;
         "vgr-choice-group": Omit<VgrChoiceGroup, keyof VgrChoiceGroupAttributes> & { [K in keyof VgrChoiceGroup & keyof VgrChoiceGroupAttributes]?: VgrChoiceGroup[K] } & { [K in keyof VgrChoiceGroup & keyof VgrChoiceGroupAttributes as `attr:${K}`]?: VgrChoiceGroupAttributes[K] } & { [K in keyof VgrChoiceGroup & keyof VgrChoiceGroupAttributes as `prop:${K}`]?: VgrChoiceGroup[K] } & OneOf<"type", VgrChoiceGroup["type"], VgrChoiceGroupAttributes["type"]>;
-        "vgr-file-upload": Omit<VgrFileUpload, keyof VgrFileUploadAttributes> & { [K in keyof VgrFileUpload & keyof VgrFileUploadAttributes]?: VgrFileUpload[K] } & { [K in keyof VgrFileUpload & keyof VgrFileUploadAttributes as `attr:${K}`]?: VgrFileUploadAttributes[K] } & { [K in keyof VgrFileUpload & keyof VgrFileUploadAttributes as `prop:${K}`]?: VgrFileUpload[K] } & OneOf<"label", VgrFileUpload["label"], VgrFileUploadAttributes["label"]>;
+        "vgr-file-upload": Omit<VgrFileUpload, keyof VgrFileUploadAttributes> & { [K in keyof VgrFileUpload & keyof VgrFileUploadAttributes]?: VgrFileUpload[K] } & { [K in keyof VgrFileUpload & keyof VgrFileUploadAttributes as `attr:${K}`]?: VgrFileUploadAttributes[K] } & { [K in keyof VgrFileUpload & keyof VgrFileUploadAttributes as `prop:${K}`]?: VgrFileUpload[K] };
         "vgr-help-icon-and-text": Omit<VgrHelpIconAndText, keyof VgrHelpIconAndTextAttributes> & { [K in keyof VgrHelpIconAndText & keyof VgrHelpIconAndTextAttributes]?: VgrHelpIconAndText[K] } & { [K in keyof VgrHelpIconAndText & keyof VgrHelpIconAndTextAttributes as `attr:${K}`]?: VgrHelpIconAndTextAttributes[K] } & { [K in keyof VgrHelpIconAndText & keyof VgrHelpIconAndTextAttributes as `prop:${K}`]?: VgrHelpIconAndText[K] };
         "vgr-icon": Omit<VgrIcon, keyof VgrIconAttributes> & { [K in keyof VgrIcon & keyof VgrIconAttributes]?: VgrIcon[K] } & { [K in keyof VgrIcon & keyof VgrIconAttributes as `attr:${K}`]?: VgrIconAttributes[K] } & { [K in keyof VgrIcon & keyof VgrIconAttributes as `prop:${K}`]?: VgrIcon[K] } & OneOf<"icon", VgrIcon["icon"], VgrIconAttributes["icon"]>;
         "vgr-leveled-multiselect-filter": Omit<VgrLeveledMultiselectFilter, keyof VgrLeveledMultiselectFilterAttributes> & { [K in keyof VgrLeveledMultiselectFilter & keyof VgrLeveledMultiselectFilterAttributes]?: VgrLeveledMultiselectFilter[K] } & { [K in keyof VgrLeveledMultiselectFilter & keyof VgrLeveledMultiselectFilterAttributes as `attr:${K}`]?: VgrLeveledMultiselectFilterAttributes[K] } & { [K in keyof VgrLeveledMultiselectFilter & keyof VgrLeveledMultiselectFilterAttributes as `prop:${K}`]?: VgrLeveledMultiselectFilter[K] };

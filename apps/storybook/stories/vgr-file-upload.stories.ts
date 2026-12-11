@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
+import { disabledExplanation } from '../src/textHelpers';
 
 type FileUploadArgs = {
   label: string;
@@ -9,6 +10,7 @@ type FileUploadArgs = {
   multiple: boolean;
   disabled: boolean;
   srOnlyDisabledReason: string;
+  vgrAriaLabel: string;
 };
 
 const meta: Meta = {
@@ -17,8 +19,13 @@ const meta: Meta = {
   parameters: {
     docs: {
       description: {
-        component:
-          'Filuppladdning. <br/><br/> <a href="https://design.vgregion.se/89f13106b/p/12b6cf-filuppladdning" target="_blank">Länk till komponenten i designsystemet, zeroheight</a> ',
+        component: `
+  Filuppladdningskomponent med stöd för uppladdning av en eller flera filer.
+  <br /><br />
+  <a href="https://design.vgregion.se/89f13106b/p/12b6cf-filuppladdning" target="_blank">Länk till komponenten i designsystemet, zeroheight</a> 
+  <br /><br />
+  ${disabledExplanation}
+          `,
       },
     },
   },
@@ -30,6 +37,7 @@ const meta: Meta = {
     multiple: { control: 'boolean' },
     disabled: { control: 'boolean' },
     srOnlyDisabledReason: { control: 'text' },
+    vgrAriaLabel: { control: 'text' },
   },
   args: {
     label: 'Ladda upp dokument',
@@ -39,6 +47,7 @@ const meta: Meta = {
     multiple: false,
     disabled: false,
     srOnlyDisabledReason: '',
+    vgrAriaLabel: '',
   },
   render: (args) => html`
     <vgr-file-upload
@@ -49,6 +58,7 @@ const meta: Meta = {
       .multiple=${args.multiple}
       .disabled=${args.disabled}
       .srOnlyDisabledReason=${args.srOnlyDisabledReason || undefined}
+      .vgrAriaLabel=${args.vgrAriaLabel || undefined}
     ></vgr-file-upload>
   `,
 };
