@@ -87,15 +87,80 @@ describe('vgr-checkbox', () => {
     expect([parent.checked, parent.indeterminate]).toEqual([true, false]);
   });
 
-  it('reflects preselected children on load', async () => {
+  it('reflects preselected options through all levels on load', async () => {
     const { root, waitForChanges } = await render(
-      <vgr-checkbox label="Parent">
-        <vgr-checkbox label="First" checked></vgr-checkbox>
-        <vgr-checkbox label="Second"></vgr-checkbox>
+      <vgr-checkbox label="1">
+        <vgr-checkbox label="2">
+          <vgr-checkbox label="3a" checked></vgr-checkbox>
+          <vgr-checkbox label="3b"></vgr-checkbox>
+        </vgr-checkbox>
       </vgr-checkbox>,
     );
     await waitForChanges();
+    const [level2] = getBoxes(root);
 
     expect((root as HTMLVgrCheckboxElement).indeterminate).toBe(true);
+    expect(level2.indeterminate).toBe(true);
+  });
+
+  it('leaves disabled children untouched and ignores them in the parent state', async () => {
+    const { root, waitForChanges } = await render(
+      <vgr-checkbox label="Parent">
+        <vgr-checkbox label="First"></vgr-checkbox>
+        <vgr-checkbox label="Second" disabled></vgr-checkbox>
+      </vgr-checkbox>,
+    );
+    const parent = root as HTMLVgrCheckboxElement;
+    const [first, second] = getBoxes(root);
+
+    await toggle(parent, true, waitForChanges);
+    expect([first.checked, second.checked]).toEqual([true, false]);
+
+    await toggle(first, false, waitForChanges);
+    expect([parent.checked, parent.indeterminate]).toEqual([false, false]);
+
+    await toggle(first, true, waitForChanges);
+    expect([parent.checked, parent.indeterminate]).toEqual([true, false]);
+  });
+
+  describe('with three levels', () => {
+    const renderLevels = async () => {
+      const { root, waitForChanges } = await render(
+        <vgr-checkbox label="1">
+          <vgr-checkbox label="2a">
+            <vgr-checkbox label="3a"></vgr-checkbox>
+            <vgr-checkbox label="3b"></vgr-checkbox>
+          </vgr-checkbox>
+          <vgr-checkbox label="2b">
+            <vgr-checkbox label="3c"></vgr-checkbox>
+          </vgr-checkbox>
+        </vgr-checkbox>,
+      );
+      const [level2a, level3a, level3b, level2b, level3c] = getBoxes(root);
+      const boxes = [root as HTMLVgrCheckboxElement, level2a, level3a, level3b, level2b, level3c];
+      const state = () => Object.fromEntries(boxes.map(box => [box.label, box.indeterminate ? 'indeterminate' : box.checked ? 'checked' : 'unchecked']));
+
+      return { level2a, level3a, state, waitForChanges };
+    };
+
+    it('checks only its own branch when level 2 is clicked', async () => {
+      const { level2a, state, waitForChanges } = await renderLevels();
+
+      await toggle(level2a, true, waitForChanges);
+
+      expect(state()).toEqual({ '1': 'indeterminate', '2a': 'checked', '3a': 'checked', '3b': 'checked', '2b': 'unchecked', '3c': 'unchecked' });
+    });
+
+    it('makes all ancestors indeterminate when level 3 is clicked', async () => {
+      const { level3a, state, waitForChanges } = await renderLevels();
+
+      await toggle(level3a, true, waitForChanges);
+
+      expect(state()).toEqual({ '1': 'indeterminate', '2a': 'indeterminate', '3a': 'checked', '3b': 'unchecked', '2b': 'unchecked', '3c': 'unchecked' });
+
+      await toggle(level3a, false, waitForChanges);
+
+      expect(Object.values(state())).toEqual(Array(6).fill('unchecked'));
+    });
   });
 });
