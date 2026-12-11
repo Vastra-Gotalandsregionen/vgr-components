@@ -68,7 +68,8 @@ export class VgrCheckbox {
   }
 
   private syncFromChildren() {
-    const children = this.getDirectChildren();
+    const children = this.getDirectChildren().filter(child => !child.disabled);
+    if (!children.length) return;
     const all = children.every(child => child.checked);
     const some = children.some(child => child.checked || child.indeterminate);
     const checked = all;
@@ -81,6 +82,7 @@ export class VgrCheckbox {
 
   private setAllDescendants(checked: boolean) {
     this.el.querySelectorAll('vgr-checkbox').forEach(child => {
+      if (child.disabled) return;
       child.checked = checked;
       child.indeterminate = false;
     });
@@ -129,7 +131,7 @@ export class VgrCheckbox {
 
     const boxClasses = [
       'grid shrink-0 place-items-center w-6 h-6 rounded-xs',
-      'peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-primary-base-30',
+      'peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-primary-base-surface-focus',
     ].join(' ');
 
     return (
