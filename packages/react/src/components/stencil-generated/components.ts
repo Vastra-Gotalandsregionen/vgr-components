@@ -13,13 +13,14 @@ import type { Components } from '@vastra-gotalandsregionen/components-core/dist/
 import { VgrButton as VgrButtonElement, defineCustomElement as defineVgrButton } from '@vastra-gotalandsregionen/components-core/dist/components/vgr-button.js';
 import { VgrCheckbox as VgrCheckboxElement, defineCustomElement as defineVgrCheckbox } from '@vastra-gotalandsregionen/components-core/dist/components/vgr-checkbox.js';
 import { VgrChoiceGroup as VgrChoiceGroupElement, defineCustomElement as defineVgrChoiceGroup } from '@vastra-gotalandsregionen/components-core/dist/components/vgr-choice-group.js';
+import { VgrFileUpload as VgrFileUploadElement, defineCustomElement as defineVgrFileUpload } from '@vastra-gotalandsregionen/components-core/dist/components/vgr-file-upload.js';
 import { VgrHelpIconAndText as VgrHelpIconAndTextElement, defineCustomElement as defineVgrHelpIconAndText } from '@vastra-gotalandsregionen/components-core/dist/components/vgr-help-icon-and-text.js';
 import { VgrIcon as VgrIconElement, defineCustomElement as defineVgrIcon } from '@vastra-gotalandsregionen/components-core/dist/components/vgr-icon.js';
 import { VgrLeveledMultiselectFilter as VgrLeveledMultiselectFilterElement, defineCustomElement as defineVgrLeveledMultiselectFilter } from '@vastra-gotalandsregionen/components-core/dist/components/vgr-leveled-multiselect-filter.js';
 import { VgrRadioButton as VgrRadioButtonElement, defineCustomElement as defineVgrRadioButton } from '@vastra-gotalandsregionen/components-core/dist/components/vgr-radio-button.js';
 import { VgrTextField as VgrTextFieldElement, defineCustomElement as defineVgrTextField } from '@vastra-gotalandsregionen/components-core/dist/components/vgr-text-field.js';
 import { VgrToggle as VgrToggleElement, defineCustomElement as defineVgrToggle } from '@vastra-gotalandsregionen/components-core/dist/components/vgr-toggle.js';
-import type { VgrButtonCustomEvent, VgrCheckboxCustomEvent, VgrRadioButtonCustomEvent, VgrToggleCustomEvent } from '@vastra-gotalandsregionen/components-core';
+import type { VgrButtonCustomEvent, VgrCheckboxCustomEvent, VgrFileUploadCustomEvent, VgrRadioButtonCustomEvent, VgrToggleCustomEvent } from '@vastra-gotalandsregionen/components-core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type VgrButtonEvents = {
@@ -61,6 +62,21 @@ export const VgrChoiceGroup: StencilReactComponent<VgrChoiceGroupElement, VgrCho
     react: React,
     events: {} as VgrChoiceGroupEvents,
     defineCustomElement: defineVgrChoiceGroup,
+});
+
+export type VgrFileUploadEvents = {
+  onVgrChange: EventName<VgrFileUploadCustomEvent<{ files: File[] }>>
+};
+
+export const VgrFileUpload: StencilReactComponent<VgrFileUploadElement, VgrFileUploadEvents, Components.VgrFileUpload, 'label'> = /*@__PURE__*/ createComponent<VgrFileUploadElement, VgrFileUploadEvents, Components.VgrFileUpload, 'label'>({
+    tagName: 'vgr-file-upload',
+    elementClass: VgrFileUploadElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onVgrChange: 'vgrChange'
+    } as VgrFileUploadEvents,
+    defineCustomElement: defineVgrFileUpload,
 });
 
 export type VgrHelpIconAndTextEvents = NonNullable<unknown>;

@@ -9,6 +9,7 @@ import type { Components } from '@vastra-gotalandsregionen/components-core/compo
 import { defineCustomElement as defineVgrButton } from '@vastra-gotalandsregionen/components-core/components/vgr-button.js';
 import { defineCustomElement as defineVgrCheckbox } from '@vastra-gotalandsregionen/components-core/components/vgr-checkbox.js';
 import { defineCustomElement as defineVgrChoiceGroup } from '@vastra-gotalandsregionen/components-core/components/vgr-choice-group.js';
+import { defineCustomElement as defineVgrFileUpload } from '@vastra-gotalandsregionen/components-core/components/vgr-file-upload.js';
 import { defineCustomElement as defineVgrHelpIconAndText } from '@vastra-gotalandsregionen/components-core/components/vgr-help-icon-and-text.js';
 import { defineCustomElement as defineVgrIcon } from '@vastra-gotalandsregionen/components-core/components/vgr-icon.js';
 import { defineCustomElement as defineVgrLeveledMultiselectFilter } from '@vastra-gotalandsregionen/components-core/components/vgr-leveled-multiselect-filter.js';
@@ -96,6 +97,36 @@ export class VgrChoiceGroup {
 
 
 export declare interface VgrChoiceGroup extends Components.VgrChoiceGroup {}
+
+
+@ProxyCmp({
+  defineCustomElementFn: defineVgrFileUpload,
+  inputs: ['accept', 'buttonText', 'disabled', 'label', 'multiple', 'name', 'srOnlyDisabledReason']
+})
+@Component({
+  selector: 'vgr-file-upload',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['accept', 'buttonText', 'disabled', { name: 'label', required: true }, 'multiple', 'name', 'srOnlyDisabledReason'],
+  outputs: ['vgrChange'],
+})
+export class VgrFileUpload {
+  protected el: HTMLVgrFileUploadElement;
+  @Output() vgrChange = new EventEmitter<VgrFileUploadCustomEvent<{ files: File[] }>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { VgrFileUploadCustomEvent } from '@vastra-gotalandsregionen/components-core/components';
+
+export declare interface VgrFileUpload extends Components.VgrFileUpload {
+
+  vgrChange: EventEmitter<VgrFileUploadCustomEvent<{ files: File[] }>>;
+}
 
 
 @ProxyCmp({
