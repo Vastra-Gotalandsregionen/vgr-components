@@ -2,7 +2,7 @@ import { Component, Event, EventEmitter, Host, Prop, State, h } from '@stencil/c
 import { bin, plus } from '../../assets/svgs.generated';
 
 let idCount = 0;
-const previewTypes = ['application/pdf', 'image/png', 'image/jpeg', 'image/gif', 'image/webp', 'text/plain'];
+const previewTypes = new Set(['application/pdf', 'image/png', 'image/jpeg', 'image/gif', 'image/webp', 'text/plain']);
 
 @Component({
   tag: 'vgr-file-upload',
@@ -33,7 +33,8 @@ export class VgrFileUpload {
    */
 
   private readonly handleChange = () => {
-    this.files = [...this.files, ...Array.from(this.inputEl.files ?? [])];
+    const newFiles = Array.from(this.inputEl.files ?? []);
+    this.files = this.multiple ? [...this.files, ...newFiles] : newFiles;
     this.vgrChange.emit({ files: this.files });
   };
 
@@ -49,7 +50,7 @@ export class VgrFileUpload {
    * Preview
    */
 
-  private previewUrls = new Map<File, string>();
+  private readonly previewUrls = new Map<File, string>();
 
   componentDidRender() {
     this.revokePreviewUrls(this.files);
@@ -60,7 +61,7 @@ export class VgrFileUpload {
   }
 
   private getPreviewUrl(file: File) {
-    if (!previewTypes.includes(file.type)) return undefined;
+    if (!previewTypes.has(file.type)) return undefined;
     if (!this.previewUrls.has(file)) this.previewUrls.set(file, URL.createObjectURL(file));
     return this.previewUrls.get(file);
   }
