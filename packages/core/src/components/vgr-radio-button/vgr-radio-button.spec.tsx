@@ -56,7 +56,7 @@ describe('vgr-radio-button', () => {
     expect(click.defaultPrevented).toBe(true);
   });
 
-  it('reflects preselected children on load', async () => {
+  it('reflects preselected inputs on load', async () => {
     const { root, waitForChanges } = await render(<vgr-radio-button label="Grön" name="color" value="green" checked></vgr-radio-button>);
     await waitForChanges();
 
