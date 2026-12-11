@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import {
   VgrButton,
+  VgrFileUpload,
   VgrHelpIconAndText,
   VgrIcon,
   VgrTextField,
@@ -9,7 +10,7 @@ import {
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [VgrButton, VgrIcon, VgrHelpIconAndText, VgrTextField],
+  imports: [VgrButton, VgrIcon, VgrHelpIconAndText, VgrTextField, VgrFileUpload],
   templateUrl: './app.html',
 })
 export class App {
