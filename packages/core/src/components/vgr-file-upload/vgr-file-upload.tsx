@@ -33,7 +33,7 @@ export class VgrFileUpload {
    */
 
   private readonly handleChange = () => {
-    this.files = Array.from(this.inputEl.files ?? []);
+    this.files = [...this.files, ...Array.from(this.inputEl.files ?? [])];
     this.vgrChange.emit({ files: this.files });
   };
 
