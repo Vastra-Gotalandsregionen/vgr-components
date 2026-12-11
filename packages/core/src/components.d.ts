@@ -80,7 +80,7 @@ export namespace Components {
         "vgrAriaLabel"?: string;
     }
     interface VgrHelpIconAndText {
-        "info"?: VgrInfoContent;
+        "info": VgrInfoContent;
         "vgrAriaLabel"?: string;
     }
     interface VgrIcon {
