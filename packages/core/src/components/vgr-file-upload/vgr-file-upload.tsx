@@ -33,7 +33,6 @@ export class VgrFileUpload {
   };
 
   private readonly removeFile = file => {
-    console.log(this.files, file);
     this.files = this.files.filter(_file => _file !== file);
   };
 
@@ -43,25 +42,32 @@ export class VgrFileUpload {
 
   render() {
     const hasReason = this.disabled && !!this.srOnlyDisabledReason;
+    const hasFiles = this.files.length > 0;
 
-    const describedBy = [this.fileNameId, hasReason ? this.reasonId : undefined].filter(Boolean).join(' ');
+    const fileIds = hasFiles ? this.files.map((_, i) => `${this.fileNameId}-${i}`) : [this.fileNameId];
+    const describedBy = [...fileIds, hasReason ? this.reasonId : undefined].filter(Boolean).join(' ');
 
     const textClasses = this.disabled ? 'text-neutral-disabled' : 'text-neutral-text';
+    const emptyTextClasses = this.disabled ? 'text-neutral-disabled' : 'text-neutral-text-variant';
+    const listClasses = this.files.length > 1 ? 'flex-col items-start' : 'flex-row items-center';
 
-    const buttonClasses = [
+    const uploadButtonClasses = [
       'inline-flex gap-3 items-center rounded-file-upload border-2 px-4 py-3 text-base leading-6',
-      'peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-primary-base-30',
+      'peer-focus-visible:outline-3 peer-focus-visible:outline-primary-base-surface-focus',
       this.disabled
         ? 'border-neutral-disabled text-neutral-disabled cursor-not-allowed'
-        : 'border-primary-action text-primary-action cursor-pointer peer-hover:text-neutral-text peer-hover:border-neutral-text',
+        : 'border-primary-action text-primary-action cursor-pointer hover:text-neutral-text hover:border-neutral-text',
     ].join(' ');
+
+    const removeButtonClasses =
+      'cursor-pointer rounded-r-file-upload py-2 px-3 flex items-center justify-center bg-primary-action-variant hover:bg-neutral-text hover:text-neutral-text-inverted focus:outline-4 focus:outline-primary-base-surface-focus';
 
     return (
       <Host class="flex flex-col items-start gap-1 font-bold">
-        <label id={this.labelId} htmlFor={this.inputId} class={`text-base leading-6 ${textClasses}`}>
+        <span id={this.labelId} class={`text-base leading-6 ${textClasses}`}>
           {this.label}
-        </label>
-        <div class={`relative flex flex-wrap gap-2 ${this.files.length > 1 ? 'flex-col items-start' : 'flex-row items-center'}`}>
+        </span>
+        <div class={`relative flex flex-wrap gap-2 ${listClasses}`}>
           <input
             type="file"
             class="peer sr-only"
@@ -76,19 +82,27 @@ export class VgrFileUpload {
             aria-describedby={describedBy}
             multiple={this.multiple ?? undefined}
           />
-          <label id={this.buttonTextId} htmlFor={this.inputId} class={buttonClasses}>
+          <label id={this.buttonTextId} htmlFor={this.inputId} class={uploadButtonClasses}>
             <vgr-icon icon={plus} size={4} />
             {this.buttonText}
           </label>
-          {this.files.length ? (
-            <ul class={`flex gap-2 ${this.files.length > 1 ? 'flex-col items-start' : 'flex-row items-center'}`}>
+          {hasFiles ? (
+            <ul class={`flex gap-2 ${listClasses}`}>
               {this.files.map((file, i) => (
                 <li class="text-primary-action flex" key={`${this.fileNameId}-${i}`}>
-                  <div class="py-2 px-3 rounded-l-file-upload bg-primary-action-variant">{file.name}</div>
+                  <div id={`${this.fileNameId}-${i}`} class="py-2 px-3 rounded-l-file-upload bg-primary-action-variant">
+                    {file.name}
+                  </div>
                   <button
-                    class={`cursor-pointer rounded-r-file-upload py-2 px-3 flex items-center justify-center bg-primary-action-variant hover:bg-neutral-text hover:text-neutral-text-inverted focus:outline-4 focus:outline-primary-base-surface-focus`}
+                    type="button"
+                    class={removeButtonClasses}
                     aria-label={`Ta bort fil med namn ${file.name}`}
-                    onClick={() => this.removeFile(file)}
+                    aria-disabled={this.disabled ? 'true' : undefined}
+                    onClick={() => {
+                      if (this.disabled) return;
+                      this.removeFile(file);
+                      this.inputEl?.focus();
+                    }}
                   >
                     <vgr-icon icon={bin} size={6} />
                   </button>
@@ -96,8 +110,8 @@ export class VgrFileUpload {
               ))}
             </ul>
           ) : (
-            <span id={this.fileNameId} class={`font-normal text-neutral-text-variant ${textClasses}`}>
-              {'Ingen fil vald'}
+            <span id={this.fileNameId} class={`font-normal ${emptyTextClasses}`}>
+              Ingen fil vald
             </span>
           )}
         </div>

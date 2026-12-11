@@ -65,7 +65,7 @@ export class VgrButton {
     const hasReason = this.disabled && !!this.srOnlyDisabledReason;
 
     return (
-      <Host>
+      <Host class="w-fit">
         <button
           class={this.getButtonClasses()}
           type={this.type}
