@@ -35,7 +35,11 @@ export class VgrCheckbox {
   componentWillLoad() {
     this.isChild = !!this.el.parentElement?.closest('vgr-checkbox');
     this.isCollapsible = !!this.el.closest('vgr-leveled-multiselect-filter');
-    this.hasChildren = this.getDirectChildren().length > 0;
+    this.hasChildren = this.getDirectChildren(this.el).length > 0;
+
+    const { checked, indeterminate } = this.getState(this.el as HTMLVgrCheckboxElement);
+    this.checked = checked;
+    this.indeterminate = indeterminate;
 
     this.isLastInList = true;
     let node: HTMLElement = this.el;
@@ -45,10 +49,6 @@ export class VgrCheckbox {
       }
       node = node.parentElement.closest('vgr-checkbox') as HTMLElement;
     }
-  }
-
-  componentDidLoad() {
-    if (this.hasChildren) this.syncFromChildren();
   }
 
   componentDidRender() {
@@ -63,16 +63,20 @@ export class VgrCheckbox {
     this.syncFromChildren();
   }
 
-  private getDirectChildren(): HTMLVgrCheckboxElement[] {
-    return Array.from(this.el.querySelectorAll('vgr-checkbox')).filter(child => child.parentElement?.closest('vgr-checkbox') === this.el);
+  private getDirectChildren(parent: HTMLElement): HTMLVgrCheckboxElement[] {
+    return Array.from(parent.querySelectorAll('vgr-checkbox')).filter(child => child.parentElement?.closest('vgr-checkbox') === parent);
+  }
+
+  private getState(checkbox: HTMLVgrCheckboxElement): { checked: boolean; indeterminate: boolean } {
+    const children = this.getDirectChildren(checkbox).filter(child => !child.disabled);
+    if (!children.length) return { checked: !!checkbox.checked, indeterminate: !!checkbox.indeterminate };
+    const states = children.map(child => this.getState(child));
+    const checked = states.every(state => state.checked);
+    return { checked, indeterminate: !checked && states.some(state => state.checked || state.indeterminate) };
   }
 
   private syncFromChildren() {
-    const children = this.getDirectChildren();
-    const all = children.every(child => child.checked);
-    const some = children.some(child => child.checked || child.indeterminate);
-    const checked = all;
-    const indeterminate = !all && some;
+    const { checked, indeterminate } = this.getState(this.el as HTMLVgrCheckboxElement);
     if (checked === this.checked && indeterminate === this.indeterminate) return;
     this.checked = checked;
     this.indeterminate = indeterminate;
@@ -81,6 +85,7 @@ export class VgrCheckbox {
 
   private setAllDescendants(checked: boolean) {
     this.el.querySelectorAll('vgr-checkbox').forEach(child => {
+      if (child.disabled) return;
       child.checked = checked;
       child.indeterminate = false;
     });
@@ -129,7 +134,7 @@ export class VgrCheckbox {
 
     const boxClasses = [
       'grid shrink-0 place-items-center w-6 h-6 rounded-xs',
-      'peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-primary-base-30',
+      'peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-primary-base-surface-focus',
     ].join(' ');
 
     return (

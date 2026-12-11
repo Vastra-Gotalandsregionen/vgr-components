@@ -36,8 +36,8 @@ export class VgrTextField {
     /**
      * Help texts (disabled and misc)
      */
-    const showHelp = !!this.helpText && !this.error;
     const showError = !!this.error && !this.disabled;
+    const showHelp = !!this.helpText && !showError;
     const reasonDuplicatesHelp = showHelp && this.srOnlyDisabledReason === this.helpText;
     const showDisabledReason = this.disabled && !!this.srOnlyDisabledReason && !reasonDuplicatesHelp;
 
@@ -85,7 +85,7 @@ export class VgrTextField {
     const sharedProps = {
       'autoComplete': autocomplete,
       'aria-describedby': describedBy,
-      'aria-invalid': this.error ? 'true' : undefined,
+      'aria-invalid': showError ? 'true' : undefined,
       'aria-disabled': this.disabled ? 'true' : undefined,
       'readOnly': this.disabled,
       'placeholder': this.placeholder,

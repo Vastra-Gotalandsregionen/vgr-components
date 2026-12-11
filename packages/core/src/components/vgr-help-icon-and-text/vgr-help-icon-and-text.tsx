@@ -9,7 +9,7 @@ let nextId = 0;
   scoped: true,
 })
 export class VgrHelpIconAndText {
-  @Prop() info?: VgrInfoContent;
+  @Prop() info: VgrInfoContent;
   @Prop() vgrAriaLabel?: string;
 
   @Element() el: HTMLElement;
@@ -31,12 +31,13 @@ export class VgrHelpIconAndText {
     this.toggleButton?.focus();
   };
 
-  private readonly onKeyDown = (event: KeyboardEvent) => {
+  @Listen('keydown')
+  handleKeyDown(event: KeyboardEvent) {
     if (event.key === 'Escape' && this.isOpen) {
       event.stopPropagation();
       this.close();
     }
-  };
+  }
 
   // Click outside handler
   @Listen('click', { target: 'document' })
@@ -61,7 +62,7 @@ export class VgrHelpIconAndText {
     const _buttonClasses = buttonClasses.join(' ');
 
     return (
-      <Host onKeyDown={this.onKeyDown} class="inline-block relative mx-2">
+      <Host class="inline-block relative mx-2">
         <button
           type="button"
           class={_buttonClasses}
@@ -100,7 +101,7 @@ export class VgrHelpIconAndText {
                 <span class="font-bold block">{this.info.title}</span>
                 {this.info.text}
               </p>
-              <button type="button" class={_buttonClasses} onClick={this.close} ariaLabel="Dölj information">
+              <button type="button" class={_buttonClasses} onClick={this.close} aria-label="Dölj information">
                 <vgr-icon icon={close}></vgr-icon>
               </button>
             </div>
