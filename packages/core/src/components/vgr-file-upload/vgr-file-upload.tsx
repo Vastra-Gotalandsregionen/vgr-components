@@ -2,6 +2,7 @@ import { Component, Event, EventEmitter, Host, Prop, State, h } from '@stencil/c
 import { bin, plus } from '../../assets/svgs.generated';
 
 let idCount = 0;
+const previewTypes = ['application/pdf', 'image/png', 'image/jpeg', 'image/gif', 'image/webp', 'text/plain'];
 
 @Component({
   tag: 'vgr-file-upload',
@@ -27,6 +28,10 @@ export class VgrFileUpload {
 
   @Event() vgrChange: EventEmitter<{ files: File[] }>;
 
+  /**
+   * Basic functions
+   */
+
   private readonly handleChange = () => {
     this.files = Array.from(this.inputEl.files ?? []);
     this.vgrChange.emit({ files: this.files });
@@ -39,6 +44,35 @@ export class VgrFileUpload {
   private readonly handleClick = (event: MouseEvent) => {
     if (this.disabled) event.preventDefault();
   };
+
+  /**
+   * Preview
+   */
+
+  private previewUrls = new Map<File, string>();
+
+  componentDidRender() {
+    this.revokePreviewUrls(this.files);
+  }
+
+  disconnectedCallback() {
+    this.revokePreviewUrls([]);
+  }
+
+  private getPreviewUrl(file: File) {
+    if (!previewTypes.includes(file.type)) return undefined;
+    if (!this.previewUrls.has(file)) this.previewUrls.set(file, URL.createObjectURL(file));
+    return this.previewUrls.get(file);
+  }
+
+  // For cleanup
+  private revokePreviewUrls(keep: File[]) {
+    this.previewUrls.forEach((url, file) => {
+      if (keep.includes(file)) return;
+      URL.revokeObjectURL(url);
+      this.previewUrls.delete(file);
+    });
+  }
 
   render() {
     const hasReason = this.disabled && !!this.srOnlyDisabledReason;
@@ -90,8 +124,15 @@ export class VgrFileUpload {
             <ul class={`flex gap-2 ${listClasses}`}>
               {this.files.map((file, i) => (
                 <li class="text-primary-action flex" key={`${this.fileNameId}-${i}`}>
-                  <div id={`${this.fileNameId}-${i}`} class="py-2 px-3 rounded-l-file-upload bg-primary-action-variant">
-                    {file.name}
+                  <div class="py-2 px-3 rounded-l-file-upload bg-primary-action-variant">
+                    {this.getPreviewUrl(file) ? (
+                      <a href={this.getPreviewUrl(file)} target="_blank" rel="noopener" class="hover:underline">
+                        <span id={`${this.fileNameId}-${i}`}>{file.name}</span>
+                        <span class="sr-only"> (öppnas i ny flik)</span>
+                      </a>
+                    ) : (
+                      <span id={`${this.fileNameId}-${i}`}>{file.name}</span>
+                    )}
                   </div>
                   <button
                     type="button"
