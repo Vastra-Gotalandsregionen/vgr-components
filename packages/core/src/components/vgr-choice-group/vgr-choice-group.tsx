@@ -20,6 +20,7 @@ export class VgrChoiceGroup {
   render() {
     const helperId = `${this.groupId}-helper`;
     const errorId = `${this.groupId}-error`;
+    const labelId = `${this.groupId}-label`;
 
     const showHelp = !!this.helpText && !this.error;
     const showError = !!this.error;
@@ -38,16 +39,15 @@ export class VgrChoiceGroup {
           class="block m-0 min-w-0 border-0 p-0 text-neutral-text"
           aria-required={isRadio && this.required ? 'true' : undefined}
           aria-invalid={this.error ? 'true' : undefined}
+          aria-labelledby={this.label ? labelId : undefined}
           aria-describedby={describedBy}
         >
           <div class={containerClasses}>
             {this.label && (
-              <div>
-                <legend class="flex items-center p-0 mb-3 text-base font-bold leading-text-field-label">
-                  {this.label}
-                  {this.required && <span class="text-status-error-text block ml-1">*</span>}
-                  {this.optional && <span class="text-neutral-text-variant block ml-2 font-normal">(frivillig)</span>}
-                </legend>
+              <div id={labelId} class="flex items-center p-0 mb-3 text-base font-bold leading-text-field-label">
+                {this.label}
+                {this.required && <span class="text-status-error-text block ml-1">*</span>}
+                {this.optional && <span class="text-neutral-text-variant block ml-2 font-normal">(frivillig)</span>}
               </div>
             )}
             <div class="flex flex-col gap-y-3">
