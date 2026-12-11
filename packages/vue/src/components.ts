@@ -55,6 +55,7 @@ export const VgrFileUpload: StencilVueComponent<JSX.VgrFileUpload> = /*@__PURE__
   'multiple',
   'disabled',
   'srOnlyDisabledReason',
+  'vgrAriaLabel',
   'vgrChange'
 ], [
   'vgrChange'

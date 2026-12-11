@@ -101,14 +101,14 @@ export declare interface VgrChoiceGroup extends Components.VgrChoiceGroup {}
 
 @ProxyCmp({
   defineCustomElementFn: defineVgrFileUpload,
-  inputs: ['accept', 'buttonText', 'disabled', 'label', 'multiple', 'name', 'srOnlyDisabledReason']
+  inputs: ['accept', 'buttonText', 'disabled', 'label', 'multiple', 'name', 'srOnlyDisabledReason', 'vgrAriaLabel']
 })
 @Component({
   selector: 'vgr-file-upload',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['accept', 'buttonText', 'disabled', { name: 'label', required: true }, 'multiple', 'name', 'srOnlyDisabledReason'],
+  inputs: ['accept', 'buttonText', 'disabled', 'label', 'multiple', 'name', 'srOnlyDisabledReason', 'vgrAriaLabel'],
   outputs: ['vgrChange'],
 })
 export class VgrFileUpload {

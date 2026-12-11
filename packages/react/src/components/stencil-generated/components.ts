@@ -68,7 +68,7 @@ export type VgrFileUploadEvents = {
   onVgrChange: EventName<VgrFileUploadCustomEvent<{ files: File[] }>>
 };
 
-export const VgrFileUpload: StencilReactComponent<VgrFileUploadElement, VgrFileUploadEvents, Components.VgrFileUpload, 'label'> = /*@__PURE__*/ createComponent<VgrFileUploadElement, VgrFileUploadEvents, Components.VgrFileUpload, 'label'>({
+export const VgrFileUpload: StencilReactComponent<VgrFileUploadElement, VgrFileUploadEvents, Components.VgrFileUpload> = /*@__PURE__*/ createComponent<VgrFileUploadElement, VgrFileUploadEvents, Components.VgrFileUpload>({
     tagName: 'vgr-file-upload',
     elementClass: VgrFileUploadElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.

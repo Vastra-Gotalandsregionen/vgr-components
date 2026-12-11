@@ -25,6 +25,10 @@
 
 ## Dependencies
 
+### Used by
+
+ - [vgr-file-upload](../vgr-file-upload)
+
 ### Depends on
 
 - [vgr-icon](../vgr-icon)
@@ -33,6 +37,7 @@
 ```mermaid
 graph TD;
   vgr-button --> vgr-icon
+  vgr-file-upload --> vgr-button
   style vgr-button fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
