@@ -4,6 +4,7 @@ import {
   VgrHelpIconAndText,
   VgrIcon,
   VgrTextField,
+  VgrFileUpload,
 } from '@vastra-gotalandsregionen/components-vue'
 
 const plusIcon =
@@ -43,5 +44,14 @@ function showAlert(message: string) {
     <VgrTextField label="Titel" error="Titel får inte vara tom" :required="true" />
     <VgrTextField label="Dokumenttyp" :optional="true" :info="longInfo" />
     <VgrTextField type="textarea" label="Adress" :disabled="true" />
+
+    <h2>File upload</h2>
+    <VgrFileUpload
+      label="Bilagor"
+      :multiple="true"
+      @vgrChange="showAlert('Vue: ' + $event.detail.files.length + ' filer')"
+    />
+    <VgrFileUpload label="CV, enbart PDF" accept=".pdf" />
+    <VgrFileUpload label="Inaktiv" :disabled="true" />
   </div>
 </template>

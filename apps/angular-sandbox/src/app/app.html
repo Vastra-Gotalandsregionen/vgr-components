@@ -30,5 +30,14 @@
     ></vgr-text-field>
     <vgr-text-field label="Dokumenttyp" [optional]="true" [info]="longInfo"></vgr-text-field>
     <vgr-text-field type="textarea" label="Adress" [disabled]="true"></vgr-text-field>
+
+    <h2>File upload</h2>
+    <vgr-file-upload
+      label="Bilagor"
+      [multiple]="true"
+      (vgrChange)="showAlert('Angular: ' + $event.detail.files.length + ' filer')"
+    ></vgr-file-upload>
+    <vgr-file-upload label="CV, enbart PDF" accept=".pdf"></vgr-file-upload>
+    <vgr-file-upload label="Inaktiv" [disabled]="true"></vgr-file-upload>
   </div>
 </main>

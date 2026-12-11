@@ -1,4 +1,5 @@
 import { Component, Host, Prop, h } from '@stencil/core';
+import { InputMessage } from '../../shared/input-message';
 
 let idCount = 0;
 
@@ -28,7 +29,7 @@ export class VgrChoiceGroup {
 
     const isRadio = this.type === 'radio';
 
-    const containerClasses = this.error ? 'w-fit border-3 border-status-error-text rounded-checkbox-bg p-6 pr-12 mb-2' : '';
+    const containerClasses = this.error ? 'w-fit border-3 border-status-error-text rounded-checkbox-bg p-6 pr-12' : '';
 
     return (
       <Host>
@@ -49,19 +50,19 @@ export class VgrChoiceGroup {
                 </legend>
               </div>
             )}
-            <div class="flex flex-col gap-y-3 mb-2">
+            <div class="flex flex-col gap-y-3">
               <slot></slot>
             </div>
           </div>
           {showHelp && (
-            <p id={helperId} class="block text-neutral-text-variant leading-text-field-help-text">
+            <InputMessage type="help" id={helperId}>
               {this.helpText}
-            </p>
+            </InputMessage>
           )}
           {showError && (
-            <p id={errorId} class="block text-status-error-text leading-text-field-help-text">
-              *{this.error}
-            </p>
+            <InputMessage type="error" id={errorId}>
+              {this.error}
+            </InputMessage>
           )}
         </fieldset>
       </Host>

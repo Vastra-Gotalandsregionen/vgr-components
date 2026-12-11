@@ -1,5 +1,6 @@
 import {
   VgrButton,
+  VgrFileUpload,
   VgrHelpIconAndText,
   VgrIcon,
   VgrTextField,
@@ -44,6 +45,17 @@ function App() {
       <VgrTextField label="Titel" error="Titel får inte vara tom" required />
       <VgrTextField label="Dokumenttyp" optional info={longInfo} />
       <VgrTextField type="textarea" label="Adress" disabled />
+
+      <h2>File upload</h2>
+      <VgrFileUpload
+        label="Bilagor"
+        multiple
+        onVgrChange={(event) =>
+          alert(`React: ${event.detail.files.length} filer`)
+        }
+      />
+      <VgrFileUpload label="CV, enbart PDF" accept=".pdf" />
+      <VgrFileUpload label="Inaktiv" disabled />
     </div>
   );
 }

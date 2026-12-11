@@ -65,8 +65,13 @@ describe('${tag}', () => {
 });
 `;
 
+const typeName = `${className}Args`;
+
 const story = `import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
+
+type ${typeName} = {
+};
 
 const meta: Meta = {
   title: 'Components/${className}',
@@ -83,12 +88,12 @@ const meta: Meta = {
   },
   args: {
   },
-  render: () => html\`<${tag}></${tag}>\`,
+  render: (args) => html\`<${tag}></${tag}>\`,
 };
 
 export default meta;
 
-type Story = StoryObj;
+type Story = StoryObj<${typeName}>;
 
 export const Default: Story = {};
 `;
