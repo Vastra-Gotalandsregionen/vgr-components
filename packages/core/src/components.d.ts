@@ -60,6 +60,8 @@ export namespace Components {
         "required": boolean;
         "type": 'radio' | 'checkbox';
     }
+    interface VgrDropdown {
+    }
     interface VgrFileUpload {
         "accept"?: string;
         /**
@@ -221,6 +223,12 @@ declare global {
         prototype: HTMLVgrChoiceGroupElement;
         new (): HTMLVgrChoiceGroupElement;
     };
+    interface HTMLVgrDropdownElement extends Components.VgrDropdown, HTMLStencilElement {
+    }
+    var HTMLVgrDropdownElement: {
+        prototype: HTMLVgrDropdownElement;
+        new (): HTMLVgrDropdownElement;
+    };
     interface HTMLVgrFileUploadElementEventMap {
         "vgrChange": { files: File[] };
     }
@@ -300,6 +308,7 @@ declare global {
         "vgr-button": HTMLVgrButtonElement;
         "vgr-checkbox": HTMLVgrCheckboxElement;
         "vgr-choice-group": HTMLVgrChoiceGroupElement;
+        "vgr-dropdown": HTMLVgrDropdownElement;
         "vgr-file-upload": HTMLVgrFileUploadElement;
         "vgr-help-icon-and-text": HTMLVgrHelpIconAndTextElement;
         "vgr-icon": HTMLVgrIconElement;
@@ -363,6 +372,8 @@ declare namespace LocalJSX {
          */
         "required"?: boolean;
         "type": 'radio' | 'checkbox';
+    }
+    interface VgrDropdown {
     }
     interface VgrFileUpload {
         "accept"?: string;
@@ -547,6 +558,7 @@ declare namespace LocalJSX {
         "vgr-button": Omit<VgrButton, keyof VgrButtonAttributes> & { [K in keyof VgrButton & keyof VgrButtonAttributes]?: VgrButton[K] } & { [K in keyof VgrButton & keyof VgrButtonAttributes as `attr:${K}`]?: VgrButtonAttributes[K] } & { [K in keyof VgrButton & keyof VgrButtonAttributes as `prop:${K}`]?: VgrButton[K] } & OneOf<"text", VgrButton["text"], VgrButtonAttributes["text"]>;
         "vgr-checkbox": Omit<VgrCheckbox, keyof VgrCheckboxAttributes> & { [K in keyof VgrCheckbox & keyof VgrCheckboxAttributes]?: VgrCheckbox[K] } & { [K in keyof VgrCheckbox & keyof VgrCheckboxAttributes as `attr:${K}`]?: VgrCheckboxAttributes[K] } & { [K in keyof VgrCheckbox & keyof VgrCheckboxAttributes as `prop:${K}`]?: VgrCheckbox[K] } & OneOf<"label", VgrCheckbox["label"], VgrCheckboxAttributes["label"]>;
         "vgr-choice-group": Omit<VgrChoiceGroup, keyof VgrChoiceGroupAttributes> & { [K in keyof VgrChoiceGroup & keyof VgrChoiceGroupAttributes]?: VgrChoiceGroup[K] } & { [K in keyof VgrChoiceGroup & keyof VgrChoiceGroupAttributes as `attr:${K}`]?: VgrChoiceGroupAttributes[K] } & { [K in keyof VgrChoiceGroup & keyof VgrChoiceGroupAttributes as `prop:${K}`]?: VgrChoiceGroup[K] } & OneOf<"type", VgrChoiceGroup["type"], VgrChoiceGroupAttributes["type"]>;
+        "vgr-dropdown": VgrDropdown;
         "vgr-file-upload": Omit<VgrFileUpload, keyof VgrFileUploadAttributes> & { [K in keyof VgrFileUpload & keyof VgrFileUploadAttributes]?: VgrFileUpload[K] } & { [K in keyof VgrFileUpload & keyof VgrFileUploadAttributes as `attr:${K}`]?: VgrFileUploadAttributes[K] } & { [K in keyof VgrFileUpload & keyof VgrFileUploadAttributes as `prop:${K}`]?: VgrFileUpload[K] };
         "vgr-help-icon-and-text": Omit<VgrHelpIconAndText, keyof VgrHelpIconAndTextAttributes> & { [K in keyof VgrHelpIconAndText & keyof VgrHelpIconAndTextAttributes]?: VgrHelpIconAndText[K] } & { [K in keyof VgrHelpIconAndText & keyof VgrHelpIconAndTextAttributes as `attr:${K}`]?: VgrHelpIconAndTextAttributes[K] } & { [K in keyof VgrHelpIconAndText & keyof VgrHelpIconAndTextAttributes as `prop:${K}`]?: VgrHelpIconAndText[K] };
         "vgr-icon": Omit<VgrIcon, keyof VgrIconAttributes> & { [K in keyof VgrIcon & keyof VgrIconAttributes]?: VgrIcon[K] } & { [K in keyof VgrIcon & keyof VgrIconAttributes as `attr:${K}`]?: VgrIconAttributes[K] } & { [K in keyof VgrIcon & keyof VgrIconAttributes as `prop:${K}`]?: VgrIcon[K] } & OneOf<"icon", VgrIcon["icon"], VgrIconAttributes["icon"]>;
@@ -563,6 +575,7 @@ declare module "@stencil/core" {
             "vgr-button": LocalJSX.IntrinsicElements["vgr-button"] & JSXBase.HTMLAttributes<HTMLVgrButtonElement>;
             "vgr-checkbox": LocalJSX.IntrinsicElements["vgr-checkbox"] & JSXBase.HTMLAttributes<HTMLVgrCheckboxElement>;
             "vgr-choice-group": LocalJSX.IntrinsicElements["vgr-choice-group"] & JSXBase.HTMLAttributes<HTMLVgrChoiceGroupElement>;
+            "vgr-dropdown": LocalJSX.IntrinsicElements["vgr-dropdown"] & JSXBase.HTMLAttributes<HTMLVgrDropdownElement>;
             "vgr-file-upload": LocalJSX.IntrinsicElements["vgr-file-upload"] & JSXBase.HTMLAttributes<HTMLVgrFileUploadElement>;
             "vgr-help-icon-and-text": LocalJSX.IntrinsicElements["vgr-help-icon-and-text"] & JSXBase.HTMLAttributes<HTMLVgrHelpIconAndTextElement>;
             "vgr-icon": LocalJSX.IntrinsicElements["vgr-icon"] & JSXBase.HTMLAttributes<HTMLVgrIconElement>;
