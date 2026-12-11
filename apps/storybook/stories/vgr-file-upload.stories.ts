@@ -58,3 +58,16 @@ export default meta;
 type Story = StoryObj<FileUploadArgs>;
 
 export const Default: Story = {};
+
+export const MultipleFiles: Story = {
+  args: {
+    multiple: true,
+  },
+};
+
+export const Disabled: Story = {
+  args: {
+    disabled: true,
+    srOnlyDisabledReason: 'Du saknar behörighet att ladda upp filer',
+  },
+};

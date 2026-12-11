@@ -82,7 +82,6 @@ export class VgrFileUpload {
     const fileIds = hasFiles ? this.files.map((_, i) => `${this.fileNameId}-${i}`) : [this.fileNameId];
     const describedBy = [...fileIds, hasReason ? this.reasonId : undefined].filter(Boolean).join(' ');
 
-    const textClasses = this.disabled ? 'text-neutral-disabled' : 'text-neutral-text';
     const emptyTextClasses = this.disabled ? 'text-neutral-disabled' : 'text-neutral-text-variant';
     const listClasses = this.files.length > 1 ? 'flex-col items-start' : 'flex-row items-center';
 
@@ -99,7 +98,7 @@ export class VgrFileUpload {
 
     return (
       <Host class="flex flex-col items-start gap-1 font-bold">
-        <span id={this.labelId} class={`text-base leading-6 ${textClasses}`}>
+        <span id={this.labelId} class={`text-base leading-6 text-neutral-text`}>
           {this.label}
         </span>
         <div class={`relative flex flex-wrap gap-2 ${listClasses}`}>
