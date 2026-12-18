@@ -9,6 +9,7 @@ import type { Components } from '@vastra-gotalandsregionen/components-core/compo
 import { defineCustomElement as defineVgrButton } from '@vastra-gotalandsregionen/components-core/components/vgr-button.js';
 import { defineCustomElement as defineVgrCheckbox } from '@vastra-gotalandsregionen/components-core/components/vgr-checkbox.js';
 import { defineCustomElement as defineVgrChoiceGroup } from '@vastra-gotalandsregionen/components-core/components/vgr-choice-group.js';
+import { defineCustomElement as defineVgrDropdown } from '@vastra-gotalandsregionen/components-core/components/vgr-dropdown.js';
 import { defineCustomElement as defineVgrFileUpload } from '@vastra-gotalandsregionen/components-core/components/vgr-file-upload.js';
 import { defineCustomElement as defineVgrHelpIconAndText } from '@vastra-gotalandsregionen/components-core/components/vgr-help-icon-and-text.js';
 import { defineCustomElement as defineVgrIcon } from '@vastra-gotalandsregionen/components-core/components/vgr-icon.js';
@@ -97,6 +98,36 @@ export class VgrChoiceGroup {
 
 
 export declare interface VgrChoiceGroup extends Components.VgrChoiceGroup {}
+
+
+@ProxyCmp({
+  defineCustomElementFn: defineVgrDropdown,
+  inputs: ['disabled', 'error', 'helpText', 'info', 'label', 'multiple', 'optional', 'options', 'placeholder', 'required', 'srOnlyDisabledReason', 'value', 'vgrAriaLabel']
+})
+@Component({
+  selector: 'vgr-dropdown',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['disabled', 'error', 'helpText', 'info', 'label', 'multiple', 'optional', { name: 'options', required: true }, 'placeholder', 'required', 'srOnlyDisabledReason', 'value', 'vgrAriaLabel'],
+  outputs: ['vgrChange'],
+})
+export class VgrDropdown {
+  protected el: HTMLVgrDropdownElement;
+  @Output() vgrChange = new EventEmitter<VgrDropdownCustomEvent<{ value: string[] }>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { VgrDropdownCustomEvent } from '@vastra-gotalandsregionen/components-core/components';
+
+export declare interface VgrDropdown extends Components.VgrDropdown {
+
+  vgrChange: EventEmitter<VgrDropdownCustomEvent<{ value: string[] }>>;
+}
 
 
 @ProxyCmp({

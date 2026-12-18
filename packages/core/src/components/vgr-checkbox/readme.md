@@ -34,6 +34,10 @@
 
 ## Dependencies
 
+### Used by
+
+ - [vgr-dropdown](../vgr-dropdown)
+
 ### Depends on
 
 - [vgr-icon](../vgr-icon)
@@ -42,6 +46,7 @@
 ```mermaid
 graph TD;
   vgr-checkbox --> vgr-icon
+  vgr-dropdown --> vgr-checkbox
   style vgr-checkbox fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

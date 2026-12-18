@@ -79,7 +79,7 @@ export class VgrHelpIconAndText {
           <div>
             <div
               id={this.infoId}
-              class="mt-3.5 -ml-0.5 flex items-start border border-accent-brown rounded-sm p-6 gap-3 bg-status-information-surface text-status-information-text w-fit"
+              class="mt-3.5 -ml-0.5 flex items-start border border-accent-brown rounded-sm p-6 gap-3 bg-status-information-surface text-status-information-text w-fit z-10"
               style={
                 this.supportsAnchor
                   ? {
@@ -107,7 +107,7 @@ export class VgrHelpIconAndText {
             </div>
             <div
               aria-hidden="true"
-              class="rotate-45 w-4.5 h-4.5 z-1 border-l border-t border-accent-brown bg-status-information-surface"
+              class="rotate-45 w-4.5 h-4.5 z-10 border-l border-t border-accent-brown bg-status-information-surface"
               style={
                 this.supportsAnchor
                   ? {

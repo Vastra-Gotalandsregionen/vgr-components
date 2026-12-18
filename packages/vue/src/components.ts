@@ -47,6 +47,26 @@ export const VgrChoiceGroup: StencilVueComponent<JSX.VgrChoiceGroup> = /*@__PURE
 ]);
 
 
+export const VgrDropdown: StencilVueComponent<JSX.VgrDropdown> = /*@__PURE__*/ defineContainer<JSX.VgrDropdown>('vgr-dropdown', undefined, [
+  'options',
+  'value',
+  'multiple',
+  'disabled',
+  'srOnlyDisabledReason',
+  'required',
+  'optional',
+  'info',
+  'helpText',
+  'placeholder',
+  'label',
+  'error',
+  'vgrAriaLabel',
+  'vgrChange'
+], [
+  'vgrChange'
+]);
+
+
 export const VgrFileUpload: StencilVueComponent<JSX.VgrFileUpload> = /*@__PURE__*/ defineContainer<JSX.VgrFileUpload>('vgr-file-upload', undefined, [
   'label',
   'buttonText',

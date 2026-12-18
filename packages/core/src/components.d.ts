@@ -6,8 +6,10 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { VgrButtonVariant } from "./components/vgr-button/vgr-button";
+import { VgrDropdownOption } from "./types/vgr-dropdown-option";
 import { VgrInfoContent } from "./types/vgr-info-content";
 export { VgrButtonVariant } from "./components/vgr-button/vgr-button";
+export { VgrDropdownOption } from "./types/vgr-dropdown-option";
 export { VgrInfoContent } from "./types/vgr-info-content";
 export namespace Components {
     interface VgrButton {
@@ -61,6 +63,34 @@ export namespace Components {
         "type": 'radio' | 'checkbox';
     }
     interface VgrDropdown {
+        /**
+          * @default false
+         */
+        "disabled": boolean;
+        "error"?: string;
+        "helpText"?: string;
+        "info"?: VgrInfoContent;
+        "label"?: string;
+        /**
+          * @default false
+         */
+        "multiple": boolean;
+        /**
+          * @default false
+         */
+        "optional": boolean;
+        "options": VgrDropdownOption[];
+        "placeholder"?: string;
+        /**
+          * @default false
+         */
+        "required": boolean;
+        "srOnlyDisabledReason"?: string;
+        /**
+          * @default []
+         */
+        "value": string[];
+        "vgrAriaLabel"?: string;
     }
     interface VgrFileUpload {
         "accept"?: string;
@@ -170,6 +200,10 @@ export interface VgrCheckboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLVgrCheckboxElement;
 }
+export interface VgrDropdownCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLVgrDropdownElement;
+}
 export interface VgrFileUploadCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLVgrFileUploadElement;
@@ -223,7 +257,18 @@ declare global {
         prototype: HTMLVgrChoiceGroupElement;
         new (): HTMLVgrChoiceGroupElement;
     };
+    interface HTMLVgrDropdownElementEventMap {
+        "vgrChange": { value: string[] };
+    }
     interface HTMLVgrDropdownElement extends Components.VgrDropdown, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLVgrDropdownElementEventMap>(type: K, listener: (this: HTMLVgrDropdownElement, ev: VgrDropdownCustomEvent<HTMLVgrDropdownElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLVgrDropdownElementEventMap>(type: K, listener: (this: HTMLVgrDropdownElement, ev: VgrDropdownCustomEvent<HTMLVgrDropdownElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLVgrDropdownElement: {
         prototype: HTMLVgrDropdownElement;
@@ -374,6 +419,35 @@ declare namespace LocalJSX {
         "type": 'radio' | 'checkbox';
     }
     interface VgrDropdown {
+        /**
+          * @default false
+         */
+        "disabled"?: boolean;
+        "error"?: string;
+        "helpText"?: string;
+        "info"?: VgrInfoContent;
+        "label"?: string;
+        /**
+          * @default false
+         */
+        "multiple"?: boolean;
+        "onVgrChange"?: (event: VgrDropdownCustomEvent<{ value: string[] }>) => void;
+        /**
+          * @default false
+         */
+        "optional"?: boolean;
+        "options": VgrDropdownOption[];
+        "placeholder"?: string;
+        /**
+          * @default false
+         */
+        "required"?: boolean;
+        "srOnlyDisabledReason"?: string;
+        /**
+          * @default []
+         */
+        "value"?: string[];
+        "vgrAriaLabel"?: string;
     }
     interface VgrFileUpload {
         "accept"?: string;
@@ -504,6 +578,18 @@ declare namespace LocalJSX {
         "required": boolean;
         "optional": boolean;
     }
+    interface VgrDropdownAttributes {
+        "multiple": boolean;
+        "disabled": boolean;
+        "srOnlyDisabledReason": string;
+        "required": boolean;
+        "optional": boolean;
+        "helpText": string;
+        "placeholder": string;
+        "label": string;
+        "error": string;
+        "vgrAriaLabel": string;
+    }
     interface VgrFileUploadAttributes {
         "label": string;
         "buttonText": string;
@@ -558,7 +644,7 @@ declare namespace LocalJSX {
         "vgr-button": Omit<VgrButton, keyof VgrButtonAttributes> & { [K in keyof VgrButton & keyof VgrButtonAttributes]?: VgrButton[K] } & { [K in keyof VgrButton & keyof VgrButtonAttributes as `attr:${K}`]?: VgrButtonAttributes[K] } & { [K in keyof VgrButton & keyof VgrButtonAttributes as `prop:${K}`]?: VgrButton[K] } & OneOf<"text", VgrButton["text"], VgrButtonAttributes["text"]>;
         "vgr-checkbox": Omit<VgrCheckbox, keyof VgrCheckboxAttributes> & { [K in keyof VgrCheckbox & keyof VgrCheckboxAttributes]?: VgrCheckbox[K] } & { [K in keyof VgrCheckbox & keyof VgrCheckboxAttributes as `attr:${K}`]?: VgrCheckboxAttributes[K] } & { [K in keyof VgrCheckbox & keyof VgrCheckboxAttributes as `prop:${K}`]?: VgrCheckbox[K] } & OneOf<"label", VgrCheckbox["label"], VgrCheckboxAttributes["label"]>;
         "vgr-choice-group": Omit<VgrChoiceGroup, keyof VgrChoiceGroupAttributes> & { [K in keyof VgrChoiceGroup & keyof VgrChoiceGroupAttributes]?: VgrChoiceGroup[K] } & { [K in keyof VgrChoiceGroup & keyof VgrChoiceGroupAttributes as `attr:${K}`]?: VgrChoiceGroupAttributes[K] } & { [K in keyof VgrChoiceGroup & keyof VgrChoiceGroupAttributes as `prop:${K}`]?: VgrChoiceGroup[K] } & OneOf<"type", VgrChoiceGroup["type"], VgrChoiceGroupAttributes["type"]>;
-        "vgr-dropdown": VgrDropdown;
+        "vgr-dropdown": Omit<VgrDropdown, keyof VgrDropdownAttributes> & { [K in keyof VgrDropdown & keyof VgrDropdownAttributes]?: VgrDropdown[K] } & { [K in keyof VgrDropdown & keyof VgrDropdownAttributes as `attr:${K}`]?: VgrDropdownAttributes[K] } & { [K in keyof VgrDropdown & keyof VgrDropdownAttributes as `prop:${K}`]?: VgrDropdown[K] };
         "vgr-file-upload": Omit<VgrFileUpload, keyof VgrFileUploadAttributes> & { [K in keyof VgrFileUpload & keyof VgrFileUploadAttributes]?: VgrFileUpload[K] } & { [K in keyof VgrFileUpload & keyof VgrFileUploadAttributes as `attr:${K}`]?: VgrFileUploadAttributes[K] } & { [K in keyof VgrFileUpload & keyof VgrFileUploadAttributes as `prop:${K}`]?: VgrFileUpload[K] };
         "vgr-help-icon-and-text": Omit<VgrHelpIconAndText, keyof VgrHelpIconAndTextAttributes> & { [K in keyof VgrHelpIconAndText & keyof VgrHelpIconAndTextAttributes]?: VgrHelpIconAndText[K] } & { [K in keyof VgrHelpIconAndText & keyof VgrHelpIconAndTextAttributes as `attr:${K}`]?: VgrHelpIconAndTextAttributes[K] } & { [K in keyof VgrHelpIconAndText & keyof VgrHelpIconAndTextAttributes as `prop:${K}`]?: VgrHelpIconAndText[K] };
         "vgr-icon": Omit<VgrIcon, keyof VgrIconAttributes> & { [K in keyof VgrIcon & keyof VgrIconAttributes]?: VgrIcon[K] } & { [K in keyof VgrIcon & keyof VgrIconAttributes as `attr:${K}`]?: VgrIconAttributes[K] } & { [K in keyof VgrIcon & keyof VgrIconAttributes as `prop:${K}`]?: VgrIcon[K] } & OneOf<"icon", VgrIcon["icon"], VgrIconAttributes["icon"]>;

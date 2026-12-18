@@ -13,7 +13,8 @@
   <body style="background-color: var(--color-elevation-background); color: var(--color-neutral-text); padding: 1rem">
     <h2 class="text-2xl font-bold mb-2">Dropdown</h2>
     <div class="flex flex-col gap-4 mb-6">
-      <vgr-dropdown label="Gör dina val"></vgr-dropdown>
+      <vgr-dropdown label="Gör ditt enkelval" id="dropdown-1" error="Du har inte valt något"></vgr-dropdown>
+      <vgr-dropdown label="Gör dina multival" id="dropdown-2" help-text="Du får välja flera" multiple="true"></vgr-dropdown>
     </div>
     <hr />
     <h2 class="text-2xl font-bold mb-2">File upload</h2>
@@ -140,5 +141,16 @@
     };
 
     document.getElementById('helpIcon').info = { text: 'Hejhej min text' };
+
+    // Dropdown 1
+    const dropdownFruits = [
+      { value: 'apple', label: 'Äpple' },
+      { value: 'banana', label: 'Banan' },
+      { value: 'orange', label: 'Apelsin' },
+    ];
+    document.getElementById('dropdown-1').options = dropdownFruits;
+    document.getElementById('dropdown-2').options = dropdownFruits;
+
+    document.getElementById('dropdown-2').info = { title: 'Gör ett val', text: 'Hejhej min text' };
   </script>
 </html>

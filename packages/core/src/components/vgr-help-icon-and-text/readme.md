@@ -17,6 +17,7 @@
 
 ### Used by
 
+ - [vgr-dropdown](../vgr-dropdown)
  - [vgr-text-field](../vgr-text-field)
 
 ### Depends on
@@ -27,6 +28,7 @@
 ```mermaid
 graph TD;
   vgr-help-icon-and-text --> vgr-icon
+  vgr-dropdown --> vgr-help-icon-and-text
   vgr-text-field --> vgr-help-icon-and-text
   style vgr-help-icon-and-text fill:#f9f,stroke:#333,stroke-width:4px
 ```
